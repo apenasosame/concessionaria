@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RosaVeículos — Carros usados revisados em Campinas</title>
+<meta name="description" content="Concessionária de carros usados em Campinas. Revisão completa, procedência verificada e financiamento facilitado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header is-transparent" id="siteHeader">
+  <div class="container">
+    <a href="#inicio" class="logo" data-home-anchor><span class="logo-rosa"><h1><img src="img/Logo.jpg" alt="Logo Rosa Veiculos"></h1></span></a>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="#inicio" data-home-anchor>Início</a></li>
+        <li><a href="#diferenciais" data-home-anchor>Diferenciais</a></li>
+        <li><a href="#localizacao" data-home-anchor>Localização</a></li>
+        <li><a href="#vender" data-home-anchor>Vender meu carro</a></li>
+        <li><a href="#cadastro" data-home-anchor>Avisos de estoque</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#estoque-page" class="btn btn-primary header-cta" data-view="estoque">
+        <span class="header-cta-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <span class="header-cta-label">Ver estoque</span>
+      </a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Ativar modo escuro">
+        <span class="theme-toggle-icon" id="themeToggleIcon"></span>
+        <span class="theme-toggle-label" id="themeToggleLabel">Modo escuro</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================================================ -->
+  <!-- VIEW: HOME (início, diferenciais, destaques, localização, vender, cadastro) -->
+  <!-- ============================================================ -->
+  <div class="view active" id="view-home">
+
+    <!-- ============ HERO ============ -->
+    <section id="inicio" class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Concessionária em Campinas</p>
+        <h1>Carro revisado, com procedência e pronto pra rodar</h1>
+        <p class="lead">Compramos, revisamos e vendemos carros usados. Cada veículo passa por checagem mecânica e documental antes de chegar ao pátio — sem letra miúda, sem surpresa na hora da transferência.</p>
+        <div class="hero-cta">
+          <a href="#estoque-page" class="btn btn-primary" data-view="estoque">Ver carros disponíveis</a>
+          <a href="#vender" class="btn btn-outline" data-home-anchor>Quero vender meu carro</a>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat">
+            <strong>12 anos</strong>
+            <span>de mercado em Campinas</span>
+          </div>
+          <div class="stat">
+            <strong>1.400+</strong>
+            <span>carros vendidos</span>
+          </div>
+          <div class="stat">
+            <strong>4,8 / 5</strong>
+            <span>avaliação no Google</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESTOQUE (DESTAQUES) ============ -->
+    <section id="estoque" class="estoque">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head">
+            <p class="eyebrow">Estoque atual</p>
+            <h2>Alguns destaques do pátio</h2>
+            <p>Uma amostra do que temos disponível agora. O estoque completo, com todos os carros, está na página de estoque.</p>
+          </div>
+          <a href="#estoque-page" class="btn btn-outline" data-view="estoque">Ver estoque completo</a>
+        </div>
+
+        <div class="car-grid" id="estoqueDestaques"></div>
+
+        <div class="estoque-footer">
+          <p>Não achou o carro ideal? Cadastre-se lá embaixo e a gente avisa assim que entrar algo parecido.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIFERENCIAIS ============ -->
+    <section id="diferenciais" class="diferenciais">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Como trabalhamos</p>
+          <h2>O que você já sai sabendo</h2>
+          <p>Sem prometer o que não cumprimos. É assim que todo carro passa pelo pátio antes de ir pro seu nome.</p>
+        </div>
+
+        <div class="dif-grid">
+          <div class="dif-card">
+            <div class="dif-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 1 1-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 1 1 5.4-5.4l3.3-3.3-3-3-3.3 3.3Z"/></svg>
+            </div>
+            <h3>Revisão mecânica completa</h3>
+            <p>Motor, câmbio, freios e suspensão passam por um mecânico de confiança antes do carro entrar no estoque.</p>
+          </div>
+
+          <div class="dif-card">
+            <div class="dif-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Procedência verificada</h3>
+            <p>Consultamos o histórico de cada veículo antes de fechar. Se teve batida grave ou pendência, você fica sabendo antes.</p>
+          </div>
+
+          <div class="dif-card">
+            <div class="dif-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="m9 14 2 2 4-4"/></svg>
+            </div>
+            <h3>Documentação em dia</h3>
+            <p>Você sai com o carro transferido e licenciado no seu nome. A burocracia é com a gente.</p>
+          </div>
+
+          <div class="dif-card">
+            <div class="dif-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+            </div>
+            <h3>Financiamento facilitado</h3>
+            <p>Simulamos com os principais bancos na hora, sem compromisso. Você decide com a proposta em mãos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO ============ -->
+    <section id="localizacao" class="localizacao">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Onde estamos</p>
+          <h2>Venha ver o carro pessoalmente</h2>
+          <p>Fica no Jardim Novo Campos Elíseos, em Campinas, com fácil acesso pela Ruy Rodriguez. Estacionamento próprio para quem vier de carro.</p>
+        </div>
+
+        <div class="loc-grid">
+          <div class="loc-info">
+            <h3>Rosa Veículos</h3>
+
+            <div class="loc-item">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+              <div>
+                <strong>Endereço</strong>
+                <span>Av. Ruy Rodriguez, 255 — Jardim Novo Campos Elíseos, Campinas - SP</span>
+              </div>
+            </div>
+
+            <div class="loc-item">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+              <div>
+                <strong>Horário</strong>
+                <span>Segunda a sábado, das 9h às 18h</span>
+              </div>
+            </div>
+
+            <div class="loc-item">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2Z"/></svg></div>
+              <div>
+                <strong>Telefone</strong>
+                <a href="tel:+5519989372469">(19) 98937-2469</a>
+              </div>
+            </div>
+
+            <div class="loc-item">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></div>
+              <div>
+                <strong>E-mail</strong>
+                <a href="mailto:contato@rosaveiculos.com.br">contato@rosaveiculos.com.br</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14697.884086117623!2d-47.10535500000001!3d-22.932874!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c8c85aecef1c25%3A0x1370b9a258fa0431!2sAv.%20Ruy%20Rodriguez%2C%20255%20-%20Jardim%20Novo%20Campos%20Eliseos%2C%20Campinas%20-%20SP%2C%2013060-192%2C%20Brasil!5e0!3m2!1spt-BR!2sus!4v1785314041935!5m2!1spt-BR!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Localização da Rosa Veículos no Google Maps"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VENDER SEU CARRO ============ -->
+    <section id="vender" class="vender">
+      <div class="container vender-grid">
+        <div>
+          <p class="eyebrow">Vender é simples</p>
+          <h2>Quer vender ou trocar de carro?</h2>
+          <p>Avaliamos seu veículo sem compromisso e, se fechar negócio, o pagamento é à vista, no mesmo dia.</p>
+
+          <ul class="vender-steps">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Envie fotos e dados do carro pelo WhatsApp</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Fazemos uma avaliação presencial rápida</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Você recebe uma proposta na hora</li>
+          </ul>
+
+          <div class="vender-cta">
+            <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/5519989372469?text=Ol%C3%A1%2C%20quero%20vender%20meu%20carro.">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.1 1.5-.1.5-.2 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+              Chamar no WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="vender-card">
+          <h4>O que a gente avalia</h4>
+          <ul>
+            <li><span>Ano e quilometragem</span> <strong>Sempre</strong></li>
+            <li><span>Estado da lataria e pintura</span> <strong>Sempre</strong></li>
+            <li><span>Histórico de manutenção</span> <strong>Se tiver</strong></li>
+            <li><span>Pendências e multas</span> <strong>Verificamos</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CADASTRO ============ -->
+    <section id="cadastro" class="cadastro">
+      <div class="container">
+        <div class="cadastro-box">
+          <p class="eyebrow">Fique por dentro</p>
+          <h2>Quer saber quando chegar um carro novo?</h2>
+          <p>Deixa seu e-mail que a gente avisa assim que entrar um carro que combina com o que você procura.</p>
+
+          <form class="cadastro-form" id="newsletterForm">
+            <input type="text" name="nome" placeholder="Seu nome" required>
+            <input type="email" name="email" placeholder="Seu melhor e-mail" required>
+            <select name="marca">
+              <option value="">Marca de interesse (opcional)</option>
+              <option>Volkswagen</option>
+              <option>Chevrolet</option>
+              <option>Toyota</option>
+              <option>Honda</option>
+              <option>Hyundai</option>
+              <option>Jeep</option>
+              <option>Outra</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-block">Quero receber avisos</button>
+          </form>
+
+          <p class="cadastro-note">Sem spam. Só avisamos quando chegar carro novo no pátio.</p>
+          <div class="form-success" id="formSuccess">Prontinho! Você vai receber um aviso assim que chegar um carro novo.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <!-- FIM VIEW HOME -->
+
+  <!-- ============================================================ -->
+  <!-- VIEW: ESTOQUE COMPLETO -->
+  <!-- ============================================================ -->
+  <div class="view" id="view-estoque">
+    <div class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Estoque completo</p>
+        <h1>Todos os carros disponíveis agora</h1>
+        <p>Role para baixo para ver o restante do estoque. Atualizamos essa lista toda semana.</p>
+      </div>
+    </div>
+
+    <section class="estoque-page-section">
+      <div class="container-wide">
+        <div class="car-grid car-grid-5" id="estoqueCompleto"></div>
+
+        <div class="estoque-footer">
+          <p>Não achou o carro ideal? <a href="#cadastro" data-home-anchor style="color:var(--blue-text); font-weight:600;">Cadastre-se para receber avisos</a> assim que chegar algo parecido.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- FIM VIEW ESTOQUE -->
+
+  <!-- ============================================================ -->
+  <!-- VIEW: SOLICITAR UMA OFERTA -->
+  <!-- ============================================================ -->
+  <div class="view" id="view-oferta">
+    <div class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Solicitar uma oferta</p>
+        <h1>Vamos preparar sua proposta</h1>
+        <p>Preencha seus dados, escolha o carro e o canal — a gente recebe e retorna rapidinho.</p>
+      </div>
+    </div>
+
+    <section class="oferta-section">
+      <div class="container">
+        <a href="#estoque-page" class="oferta-back" data-view="estoque">← Voltar para o estoque</a>
+
+        <div class="oferta-layout">
+          <!-- Resumo do carro selecionado -->
+          <div class="oferta-car-card">
+            <div class="oferta-car-media">
+              <span class="car-badge" id="ofertaCarBadge"></span>
+              <img id="ofertaCarImg" src="" alt="">
+            </div>
+            <div class="oferta-car-info">
+              <h3 class="car-title" id="ofertaCarTitle"></h3>
+              <div class="price-block">
+                <span class="price-label">A partir de</span>
+                <span class="car-price" id="ofertaCarPrice"></span>
+              </div>
+              <div class="car-meta" id="ofertaCarMeta"></div>
+              <p class="car-desc" id="ofertaCarDesc"></p>
+            </div>
+          </div>
+
+          <!-- Formulário -->
+          <div class="oferta-form-box">
+            <h2>Seus dados</h2>
+            <p>Isso não envia nada sozinho: ao clicar em enviar, abrimos o Gmail ou o WhatsApp já com a proposta preenchida, prontos para você revisar e mandar.</p>
+
+            <form id="ofertaForm">
+              <div class="field-group">
+                <label class="field-label" for="ofertaCarroSelect">Carro de interesse</label>
+                <select id="ofertaCarroSelect"></select>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="ofertaNome">Nome</label>
+                  <input type="text" id="ofertaNome" placeholder="Seu nome completo">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ofertaTelefone">Telefone / WhatsApp</label>
+                  <input type="tel" id="ofertaTelefone" placeholder="(19) 90000-0000">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ofertaEmail">E-mail</label>
+                <input type="email" id="ofertaEmail" placeholder="seuemail@exemplo.com">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ofertaMensagem">Sua oferta ou observação (opcional)</label>
+                <textarea id="ofertaMensagem" placeholder="Ex.: tenho interesse, consigo pagar R$ X à vista. Pode ser hoje à tarde?"></textarea>
+              </div>
+
+              <div class="field-error" id="ofertaError">Preencha seu nome e ao menos um contato (telefone ou e-mail) antes de enviar.</div>
+
+              <div class="channel-choice">
+                <p>Como você prefere enviar sua proposta?</p>
+                <div class="channel-buttons">
+                  <button type="button" class="btn btn-gmail btn-lg" id="btnEnviarGmail">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.5v13a1.5 1.5 0 0 1-1.5 1.5H19V8.2l-7 5.3-7-5.3V20H3.5A1.5 1.5 0 0 1 2 18.5v-13A1.5 1.5 0 0 1 3.5 4h.7L12 10l7.8-6h.7A1.5 1.5 0 0 1 22 5.5Z"/></svg>
+                    Enviar por Gmail
+                  </button>
+                  <button type="button" class="btn btn-whatsapp btn-lg" id="btnEnviarWhats">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.1 1.5-.1.5-.2 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+                    Enviar por WhatsApp
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- FIM VIEW OFERTA -->
+
+</main>
+
+<!-- ============ MODAL DE DETALHES DO CARRO ============ -->
+<div class="modal-overlay" id="carModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Fechar detalhes">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-media">
+      <span class="car-badge" id="modalBadge"></span>
+      <div id="modalSlides" style="position:absolute; inset:0;"></div>
+    </div>
+    <div class="modal-content">
+      <p class="eyebrow">Ficha do veículo</p>
+      <h3 class="car-title" id="modalTitle"></h3>
+      <div class="price-block">
+        <span class="price-label">A partir de</span>
+        <span class="car-price" id="modalPrice"></span>
+      </div>
+      <div class="car-meta" id="modalMeta"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-block" id="modalOfferBtn">Solicitar uma oferta</button>
+        <a class="btn btn-whatsapp btn-block" id="modalWhatsBtn" target="_blank" rel="noopener">Falar sobre esse carro</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#inicio" class="logo" data-home-anchor><span class="logo-rosa"><img src="img/Logo.jpg" alt="Logo Rosa veiculos"></span></a>
+        <p class="footer-text">Compra e venda de carros usados em Campinas, com revisão e procedência checadas antes de qualquer negócio.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#estoque-page" data-view="estoque">Estoque</a></li>
+          <li><a href="#diferenciais" data-home-anchor>Diferenciais</a></li>
+          <li><a href="#localizacao" data-home-anchor>Localização</a></li>
+          <li><a href="#vender" data-home-anchor>Vender meu carro</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="tel:+5519989372469">(19) 98937-2469</a></li>
+          <li><a href="mailto:contato@rosaveiculos.com.br">contato@rosaveiculos.com.br</a></li>
+          <li><span>Av. Ruy Rodriguez, 255 — Campinas, SP</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Redes sociais</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/p/Rosa-Ve%C3%ADculos-100087153451455/?locale=pt_BR" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/rosaveiculos01/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Rosa Veículos. Todos os direitos reservados.</span>
+      <span>CNPJ 44.858.174/0001-65</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5519989372469?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20queria%20falar%20com%20voc%C3%AAs." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.1 1.5-.1.5-.2 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+</a>
+
+<script src="script.js"/>
+
+</body>
+</html>
