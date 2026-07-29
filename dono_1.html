@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do Dono — RosaVeículos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+:root {
+  --blue: #0D6EFD;
+  --blue-dark: #084298;
+  --blue-light: #EAF2FF;
+  --blue-lighter: #F5F9FF;
+  --blue-border: #CFE0FF;
+
+  --ink: #12151C;
+  --gray-700: #3F4552;
+  --gray-500: #68707C;
+  --gray-300: #D9E0E8;
+  --white: #FFFFFF;
+  --bg-alt: #F7F9FC;
+
+  --danger: #B3261E;
+  --danger-bg: #FDECEC;
+  --success: #0F7A42;
+  --success-bg: #E9F7EF;
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+
+  --shadow-md: 0 6px 24px rgba(13, 110, 253, 0.10);
+
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--gray-700);
+  background: var(--bg-alt);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: 1.25;
+  font-weight: 600;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+/* ============ TOPO ============ */
+.top-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-300);
+  padding: 18px 0;
+}
+.top-bar .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.logo { display: inline-flex; align-items: baseline; font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--ink); }
+.logo span { color: var(--blue); }
+.top-bar-tag {
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--blue-dark); background: var(--blue-light); padding: 4px 10px; border-radius: 999px;
+}
+.back-link { font-size: 14px; color: var(--gray-500); }
+.back-link:hover { color: var(--blue-dark); }
+
+/* ============ INTRO ============ */
+.intro { padding: 36px 0 8px; }
+.intro h1 { font-size: clamp(22px, 3vw, 28px); }
+.intro p { margin-top: 10px; color: var(--gray-500); font-size: 15px; max-width: 640px; }
+.intro-note {
+  margin-top: 18px; padding: 14px 16px; background: var(--blue-lighter);
+  border: 1px solid var(--blue-border); border-radius: var(--radius-md);
+  font-size: 13.5px; color: var(--gray-700);
+}
+
+/* ============ CARTÕES / SEÇÕES ============ */
+.panel {
+  background: var(--white); border: 1px solid var(--gray-300); border-radius: var(--radius-lg);
+  padding: 28px; margin-top: 24px;
+}
+.panel h2 { font-size: 18px; }
+.panel > p.panel-hint { margin-top: 6px; margin-bottom: 20px; font-size: 13.5px; color: var(--gray-500); }
+.field-group { margin-top: 18px; }
+.field-group:first-of-type { margin-top: 20px; }
+.field-label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.field-hint { font-size: 12.5px; color: var(--gray-500); margin-top: 5px; }
+.field-row { display: grid; gap: 14px; }
+.field-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+.field-row-2 { grid-template-columns: 1fr 1fr; }
+
+input[type="text"], input[type="number"], input[type="url"], select, textarea {
+  width: 100%; padding: 11px 13px; border: 1px solid var(--gray-300); border-radius: var(--radius-md);
+  background: var(--white); font-size: 14.5px;
+}
+textarea { resize: vertical; min-height: 84px; }
+input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+input::placeholder, textarea::placeholder { color: #9AA3AF; }
+
+/* ============ BOTÕES ============ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 22px; border-radius: var(--radius-md); font-weight: 600; font-size: 14.5px;
+  border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn-primary { background: var(--blue); color: var(--white); }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-outline { background: transparent; border-color: var(--blue-border); color: var(--blue-dark); }
+.btn-outline:hover { background: var(--blue-light); }
+.btn-ghost { background: var(--bg-alt); color: var(--gray-700); border-color: var(--gray-300); }
+.btn-ghost:hover { background: var(--blue-light); color: var(--blue-dark); }
+.btn-lg { padding: 14px 26px; font-size: 15px; }
+.btn-block { width: 100%; }
+
+/* ============ CARREGAR ESTOQUE ATUAL ============ */
+.load-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.load-status {
+  margin-top: 16px; padding: 12px 14px; border-radius: var(--radius-md);
+  background: var(--bg-alt); border: 1px solid var(--gray-300); font-size: 13.5px; color: var(--gray-700);
+}
+.load-status.ok { background: var(--success-bg); border-color: #B9E4CB; color: var(--success); }
+.load-error {
+  display: none; margin-top: 14px; padding: 11px 14px; border-radius: var(--radius-md);
+  background: var(--danger-bg); color: var(--danger); font-size: 13.5px;
+}
+.load-error.show { display: block; }
+
+/* ============ AVISO DE MODO EDIÇÃO ============ */
+.edit-banner {
+  display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 24px; padding: 12px 16px; border-radius: var(--radius-md);
+  background: var(--blue-light); border: 1px solid var(--blue-border); color: var(--blue-dark);
+  font-size: 14px; font-weight: 600;
+}
+.edit-banner.show { display: flex; }
+
+/* ============ SLOTS DE FOTO ============ */
+.photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.photo-slot { display: flex; flex-direction: column; gap: 6px; }
+.photo-drop {
+  position: relative; aspect-ratio: 1 / 1; width: 100%; border-radius: var(--radius-md);
+  border: 1.5px dashed var(--gray-300); background: var(--bg-alt);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  cursor: pointer; overflow: hidden; color: var(--gray-500);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.photo-drop:hover { border-color: var(--blue-border); background: var(--blue-lighter); }
+.photo-drop-icon { display: flex; }
+.photo-drop-text { font-size: 11.5px; font-weight: 600; }
+.photo-drop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.photo-drop.has-image img { display: block; }
+.photo-drop.has-image .photo-drop-icon, .photo-drop.has-image .photo-drop-text { display: none; }
+.photo-url-input { font-size: 12px !important; padding: 7px 9px !important; }
+
+/* ============ PRÉVIA DO CARD (igual ao site) ============ */
+.preview-wrap { margin-top: 28px; }
+.preview-wrap > p.panel-hint { margin-bottom: 14px; }
+.car-card-preview {
+  background: var(--white); border: 1px solid var(--gray-300); border-radius: var(--radius-lg);
+  overflow: hidden; display: flex; flex-direction: column; max-width: 320px;
+}
+.car-media-preview { position: relative; aspect-ratio: 4 / 3; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; color: var(--gray-300); font-size: 13px; }
+.car-media-preview img { width: 100%; height: 100%; object-fit: cover; }
+.car-badge-preview {
+  position: absolute; top: 12px; left: 12px; background: #FFFFFF; border: 1px solid #CFE0FF; color: #084298;
+  font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 4px 9px; border-radius: 999px;
+}
+.car-body-preview { padding: 18px; display: flex; flex-direction: column; gap: 9px; }
+.car-title-preview { font-size: 19px; text-transform: uppercase; letter-spacing: 0.01em; font-family: var(--font-display); color: var(--ink); font-weight: 600; }
+.price-label-preview { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-500); display: block; }
+.car-price-preview { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--blue-dark); }
+.car-meta-preview { display: flex; flex-wrap: wrap; gap: 7px; }
+.car-meta-preview span { font-size: 11.5px; text-transform: uppercase; color: var(--gray-500); background: var(--bg-alt); border: 1px solid var(--gray-300); padding: 3px 8px; border-radius: 999px; }
+.car-desc-preview { font-size: 13.5px; color: var(--gray-500); }
+.car-body-preview .btn { margin-top: 4px; text-transform: uppercase; pointer-events: none; }
+
+/* ============ LISTA DE CARROS NO ESTOQUE ============ */
+.staged-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.staged-count { font-size: 13.5px; color: var(--gray-500); }
+.staged-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
+.staged-card { position: relative; }
+.staged-card .car-card-preview { max-width: none; }
+.staged-actions { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; gap: 6px; }
+.staged-actions button {
+  width: 32px; height: 32px; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(18, 21, 28, 0.55); color: #fff; display: flex; align-items: center; justify-content: center;
+  transition: background-color 0.15s ease;
+}
+.staged-edit:hover { background: rgba(13, 110, 253, 0.85); }
+.staged-remove:hover { background: rgba(179, 38, 30, 0.85); }
+.staged-empty { padding: 28px; text-align: center; color: var(--gray-500); font-size: 14px; border: 1.5px dashed var(--gray-300); border-radius: var(--radius-md); margin-top: 18px; }
+
+/* ============ EXPORTAR ============ */
+.download-cta {
+  padding: 22px; border-radius: var(--radius-md); background: var(--blue-lighter);
+  border: 1px solid var(--blue-border); text-align: center;
+}
+.download-cta p { font-size: 13.5px; color: var(--gray-700); margin-bottom: 16px; }
+.export-details { margin-top: 20px; }
+.export-details summary {
+  cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--gray-500);
+  padding: 8px 0;
+}
+.export-details summary:hover { color: var(--blue-dark); }
+.export-details[open] summary { margin-bottom: 12px; }
+
+.code-steps { margin: 0 0 18px 20px; }
+.code-steps li { font-size: 14px; color: var(--gray-700); margin-bottom: 6px; }
+.code-steps code, .inline-code { background: var(--bg-alt); border: 1px solid var(--gray-300); border-radius: 5px; padding: 1px 6px; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12.5px; }
+.code-box {
+  width: 100%; min-height: 220px; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--gray-300);
+  background: #12151C; color: #E8ECF1; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12.5px; line-height: 1.6;
+  white-space: pre; overflow-x: auto; resize: vertical;
+}
+.code-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; flex-wrap: wrap; gap: 10px; }
+.copy-feedback { font-size: 13px; color: var(--blue-dark); font-weight: 600; opacity: 0; transition: opacity 0.2s ease; }
+.copy-feedback.show { opacity: 1; }
+
+.field-error-box {
+  display: none; margin-top: 16px; padding: 11px 14px; border-radius: var(--radius-md);
+  background: var(--danger-bg); color: var(--danger); font-size: 13.5px;
+}
+.field-error-box.show { display: block; }
+
+footer.bottom-note { text-align: center; padding: 32px 0 48px; color: var(--gray-500); font-size: 13px; }
+
+@media (max-width: 720px) {
+  .field-row-3, .field-row-2 { grid-template-columns: 1fr; }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); }
+  .panel { padding: 20px; }
+}
+
+@media (max-width: 560px) {
+  .container { padding: 0 16px; }
+  .top-bar { padding: 14px 0; }
+  .top-bar .container > div { width: 100%; justify-content: space-between; }
+  .intro { padding: 24px 0 4px; }
+  .intro-note { font-size: 13px; }
+  .panel { padding: 16px; margin-top: 18px; }
+  .panel h2 { font-size: 16.5px; }
+  .code-box { font-size: 13px; min-height: 180px; }
+  .staged-grid { grid-template-columns: 1fr; }
+  .code-actions { flex-direction: column; align-items: stretch; }
+  .code-actions .btn { width: 100%; }
+  .code-actions .copy-feedback { text-align: center; }
+  .edit-banner { flex-direction: column; align-items: stretch; }
+  .load-row { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="container">
+    <a href="index.html" class="logo"><span>Rosa</span>Veículos</a>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <span class="top-bar-tag">Painel do dono</span>
+      <a href="index.html" class="back-link">← Voltar para o site</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="intro">
+    <h1>Gerenciar carros do estoque</h1>
+    <p>Carregue o site atual pra ver, editar ou remover os carros que já estão à venda — e também pra adicionar carros novos. No final, baixe o arquivo já pronto pra subir na hospedagem.</p>
+    <div class="intro-note">
+      Esta página não salva nada sozinha em nenhum servidor — ela lê o arquivo que você carrega, deixa você mexer, e gera um arquivo novo pra você baixar e subir de volta no seu host. E como é uma página sem senha, evite deixar o link dela espalhado por aí.
+    </div>
+  </div>
+
+  <!-- ============ CARREGAR ESTOQUE ATUAL ============ -->
+  <div class="panel">
+    <h2>1. Carregar o estoque atual</h2>
+    <p class="panel-hint">Selecione o arquivo <span class="inline-code">index.html</span> que está no seu site agora. A gente lê os carros que já existem nele pra você poder editar ou remover — sem mexer em código nenhum.</p>
+
+    <div class="load-row">
+      <button type="button" class="btn btn-outline" id="loadTriggerBtn">Escolher arquivo index.html</button>
+      <input type="file" accept=".html,.htm" id="loadFileInput" hidden>
+    </div>
+
+    <div class="load-status" id="loadStatus">Nenhum arquivo carregado ainda — você também pode já ir adicionando carros novos abaixo, sem carregar nada.</div>
+    <div class="load-error" id="loadError">Não consegui reconhecer os carros nesse arquivo. Confirma que é o index.html certo do site?</div>
+  </div>
+
+  <!-- ============ FORMULÁRIO ============ -->
+  <form class="panel" id="carForm">
+    <div class="edit-banner" id="editBanner">
+      <span id="editBannerText">Editando: —</span>
+      <button type="button" class="btn btn-ghost" id="cancelEditBtn" style="padding:8px 16px; font-size:13px;">Cancelar edição</button>
+    </div>
+
+    <h2>Fotos do carro</h2>
+    <p class="panel-hint">Clique num quadro pra escolher uma foto do computador (prévia só aqui nesta tela) ou cole o link de uma imagem já publicada — esse link é o que vai pro site de verdade.</p>
+
+    <div class="photo-grid" id="photoGrid"></div>
+
+    <h2 style="margin-top:32px;">Identificação</h2>
+    <div class="field-row field-row-3">
+      <div class="field-group" style="margin-top:0;">
+        <label class="field-label" for="fMarca">Marca</label>
+        <input type="text" id="fMarca" placeholder="Ex.: Toyota">
+      </div>
+      <div class="field-group" style="margin-top:0;">
+        <label class="field-label" for="fModelo">Modelo</label>
+        <input type="text" id="fModelo" placeholder="Ex.: Corolla Cross XRE">
+      </div>
+      <div class="field-group" style="margin-top:0;">
+        <label class="field-label" for="fAno">Ano</label>
+        <input type="text" inputmode="numeric" id="fAno" placeholder="Ex.: 2023">
+      </div>
+    </div>
+
+    <h2 style="margin-top:32px;">Detalhes</h2>
+    <div class="field-row field-row-3">
+      <div class="field-group" style="margin-top:0;">
+        <label class="field-label" for="fCor">Cor</label>
+        <input type="text" id="fCor" placeholder="Ex.: Prata">
+      </div>
+      <div class="field-group" style="margin-top:0;">
+        <label class="field-label" for="fKm">Quilometragem</label>
+        <input type="text" inputmode="numeric" id="fKm" placeholder="Ex.: 32000">
+        <p class="field-hint">Só o número — a formatação é automática.</p>
+      </div>
+      <div class="field-group" style="margin-top:0;">
+        <label class="field-label" for="fTipo">Tipo</label>
+        <select id="fTipo">
+          <option value="">Selecione</option>
+          <option>Hatch</option>
+          <option>Sedã</option>
+          <option>SUV</option>
+          <option>Picape</option>
+          <option>Perua</option>
+          <option>Utilitário</option>
+          <option>Conversível</option>
+          <option>Outro</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row field-row-2" style="margin-top:14px;">
+      <div class="field-group" style="margin-top:0;">
+        <label class="field-label" for="fCambio">Câmbio</label>
+        <select id="fCambio">
+          <option value="">Selecione</option>
+          <option>Manual</option>
+          <option>Automático</option>
+        </select>
+      </div>
+      <div class="field-group" style="margin-top:0;">
+        <label class="field-label" for="fCombustivel">Combustível</label>
+        <select id="fCombustivel">
+          <option value="">Selecione</option>
+          <option>Flex</option>
+          <option>Gasolina</option>
+          <option>Diesel</option>
+          <option>Híbrido</option>
+          <option>Elétrico</option>
+        </select>
+      </div>
+    </div>
+
+    <h2 style="margin-top:32px;">Preço</h2>
+    <div class="field-group" style="margin-top:0; max-width:240px;">
+      <label class="field-label" for="fPreco">Valor à vista (R$)</label>
+      <input type="text" inputmode="numeric" id="fPreco" placeholder="Ex.: 129900">
+      <p class="field-hint">Só o número — vira "R$ 129.900" sozinho.</p>
+    </div>
+
+    <h2 style="margin-top:32px;">Descrição</h2>
+    <div class="field-group" style="margin-top:0;">
+      <label class="field-label" for="fDesc">Um parágrafo curto sobre o carro</label>
+      <textarea id="fDesc" placeholder="Ex.: Único dono, revisões em dia, multimídia original de fábrica."></textarea>
+    </div>
+
+    <div class="field-error-box" id="formError">Preencha ao menos marca, modelo, ano e preço antes de continuar.</div>
+
+    <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+      <button type="submit" class="btn btn-primary" id="submitBtn">Adicionar carro à lista</button>
+      <button type="button" class="btn btn-ghost" id="clearFormBtn">Limpar formulário</button>
+    </div>
+  </form>
+
+  <!-- ============ PRÉVIA AO VIVO ============ -->
+  <div class="panel preview-wrap">
+    <h2>Prévia de como vai ficar</h2>
+    <p class="panel-hint">Atualiza sozinha conforme você preenche o formulário acima.</p>
+    <div id="livePreview"></div>
+  </div>
+
+  <!-- ============ CARROS NO ESTOQUE ============ -->
+  <div class="panel">
+    <div class="staged-header">
+      <h2>2. Carros no estoque</h2>
+      <span class="staged-count" id="stagedCount">0 carros</span>
+    </div>
+    <p class="panel-hint">Aqui aparecem os carros carregados do arquivo e os que você adicionar. Clique no lápis pra editar um carro, ou no X pra removê-lo.</p>
+
+    <div id="stagedContainer"></div>
+
+    <div style="margin-top:18px;">
+      <button type="button" class="btn btn-ghost" id="clearStagedBtn">Recomeçar do zero</button>
+    </div>
+  </div>
+
+  <!-- ============ EXPORTAR ============ -->
+  <div class="panel" id="exportPanel">
+    <h2>3. Publicar as alterações</h2>
+
+    <div class="download-cta" id="downloadSection" style="display:none;">
+      <p>Baixe o arquivo já pronto, com todos os carros de cima incluídos, e suba ele no lugar do <span class="inline-code">index.html</span> antigo na sua hospedagem. Não precisa editar nada manualmente.</p>
+      <button type="button" class="btn btn-primary btn-lg" id="downloadFileBtn">Baixar index.html atualizado</button>
+    </div>
+
+    <div id="snippetSection" style="display:none;">
+      <ol class="code-steps">
+        <li>Abra o arquivo <span class="inline-code">index.html</span> do site num editor de texto.</li>
+        <li>Procure por <span class="inline-code">const CARS = [</span>.</li>
+        <li>Cole o código abaixo logo depois da vírgula do último carro que já existe, antes do <span class="inline-code">];</span> que fecha a lista.</li>
+        <li>Salve o arquivo.</li>
+      </ol>
+      <textarea class="code-box" id="codeOutput" readonly></textarea>
+      <div class="code-actions">
+        <button type="button" class="btn btn-outline" id="copyCodeBtn">Copiar código</button>
+        <span class="copy-feedback" id="copyFeedback">Copiado!</span>
+      </div>
+    </div>
+
+    <p class="panel-hint" id="placeholderWarning" style="display:none; color:var(--danger); margin-top:14px;">Atenção: algum carro está com foto escolhida do computador — troque o texto COLE-AQUI-O-LINK-DA-FOTO pelo link de verdade depois de publicar a imagem em algum lugar (Google Fotos, Imgur, Drive com link público, etc.).</p>
+
+    <p class="panel-hint" id="emptyExportHint">Carregue o arquivo atual ou adicione um carro pra liberar essa etapa.</p>
+
+    <details class="export-details" id="rawCodeDetails" style="display:none;">
+      <summary>Ver o código bruto gerado (avançado)</summary>
+      <textarea class="code-box" id="rawCodeOutput" readonly></textarea>
+    </details>
+  </div>
+
+</main>
+
+<footer class="bottom-note">RosaVeículos — ferramenta interna, não é uma página do site público.</footer>
+<script>
+const ICON_CAMERA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>';
+const ICON_X = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const ICON_EDIT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+
+const WHATS_NUMBER = '5519989372469';
+const CAMBIO_OPTIONS = ['Manual', 'Automático'];
+const COMBUSTIVEL_OPTIONS = ['Flex', 'Gasolina', 'Diesel', 'Híbrido', 'Elétrico'];
+const TIPO_OPTIONS = ['Hatch', 'Sedã', 'SUV', 'Picape', 'Perua', 'Utilitário', 'Conversível', 'Outro'];
+
+// ============ ESTADO DAS FOTOS (formulário atual) ============
+const photoState = [null, null, null, null]; // cada item: null | {type:'url', value} | {type:'file', src}
+
+function renderPhotoGrid() {
+  const grid = document.getElementById('photoGrid');
+  grid.innerHTML = photoState.map((slot, i) => {
+    const src = slot ? (slot.type === 'url' ? slot.value : slot.src) : '';
+    return `
+      <div class="photo-slot">
+        <button type="button" class="photo-drop${slot ? ' has-image' : ''}" data-slot="${i}">
+          <span class="photo-drop-icon">${ICON_CAMERA}</span>
+          <span class="photo-drop-text">Foto ${i + 1}</span>
+          <img src="${src}" alt="">
+        </button>
+        <input type="file" accept="image/*" class="photo-file-input" data-slot="${i}" hidden>
+        <input type="url" class="photo-url-input" data-slot="${i}" placeholder="ou cole o link" value="${slot && slot.type === 'url' ? slot.value : ''}">
+      </div>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.photo-drop').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      grid.querySelector(`.photo-file-input[data-slot="${btn.dataset.slot}"]`).click();
+    });
+  });
+
+  grid.querySelectorAll('.photo-file-input').forEach((input) => {
+    input.addEventListener('change', (e) => {
+      const i = Number(input.dataset.slot);
+      const file = e.target.files[0];
+      if (!file) return;
+      photoState[i] = { type: 'file', src: URL.createObjectURL(file) };
+      renderPhotoGrid();
+      updateLivePreview();
+    });
+  });
+
+  grid.querySelectorAll('.photo-url-input').forEach((input) => {
+    input.addEventListener('input', () => {
+      const i = Number(input.dataset.slot);
+      const val = input.value.trim();
+      photoState[i] = val ? { type: 'url', value: val } : null;
+      const dropBtn = grid.querySelector(`.photo-drop[data-slot="${i}"]`);
+      const img = dropBtn.querySelector('img');
+      if (val) {
+        img.src = val;
+        dropBtn.classList.add('has-image');
+      } else {
+        dropBtn.classList.remove('has-image');
+      }
+      updateLivePreview();
+    });
+  });
+}
+
+function loadPhotosFromCar(car) {
+  const imgs = car.images || [];
+  for (let i = 0; i < 4; i++) {
+    photoState[i] = imgs[i] ? { type: 'url', value: imgs[i] } : null;
+  }
+  renderPhotoGrid();
+}
+
+// ============ FORMATAÇÃO ============
+function formatPrice(raw) {
+  const digits = (raw || '').replace(/\D/g, '');
+  if (!digits) return '';
+  return 'R$ ' + Number(digits).toLocaleString('pt-BR');
+}
+function formatKm(raw) {
+  const digits = (raw || '').replace(/\D/g, '');
+  if (!digits) return '';
+  return Number(digits).toLocaleString('pt-BR') + ' km';
+}
+
+// ============ LER FORMULÁRIO E MONTAR OBJETO DO CARRO ============
+function readForm() {
+  return {
+    marca: document.getElementById('fMarca').value.trim(),
+    modelo: document.getElementById('fModelo').value.trim(),
+    ano: document.getElementById('fAno').value.trim(),
+    cor: document.getElementById('fCor').value.trim(),
+    km: document.getElementById('fKm').value.trim(),
+    tipo: document.getElementById('fTipo').value,
+    cambio: document.getElementById('fCambio').value,
+    combustivel: document.getElementById('fCombustivel').value,
+    preco: document.getElementById('fPreco').value.trim(),
+    desc: document.getElementById('fDesc').value.trim()
+  };
+}
+
+function buildCarObject(data, id) {
+  const title = [data.modelo, data.ano].filter(Boolean).join(' ');
+  const meta = [
+    data.ano,
+    data.km ? formatKm(data.km) : '',
+    data.cambio,
+    data.combustivel,
+    data.cor,
+    data.tipo
+  ].filter(Boolean);
+
+  const images = photoState
+    .map((slot, i) => {
+      if (!slot) return null;
+      if (slot.type === 'url') return slot.value;
+      return 'COLE-AQUI-O-LINK-DA-FOTO-' + (i + 1);
+    })
+    .filter(Boolean);
+
+  const waText = `Olá, tenho interesse no ${title || 'carro'} que vi no site.`;
+
+  return {
+    id: id,
+    badge: data.marca,
+    title: title,
+    price: formatPrice(data.preco),
+    meta: meta,
+    desc: data.desc,
+    images: images,
+    wa: `https://wa.me/${WHATS_NUMBER}?text=${encodeURIComponent(waText)}`
+  };
+}
+
+// Caminho inverso do buildCarObject: a partir de um carro já existente
+// (vindo do arquivo carregado), tenta reconstruir os campos separados do
+// formulário. O meta[] guarda só os valores visíveis, sem dizer qual campo
+// cada um é — por isso reconhecemos pelo formato (ano = 4 dígitos, km termina
+// em "km", câmbio/combustível/tipo batem com as opções conhecidas, e o que
+// sobrar vira cor).
+function parseMetaFields(meta) {
+  const result = { ano: '', km: '', cambio: '', combustivel: '', tipo: '', cor: '' };
+  const leftover = [];
+
+  (meta || []).forEach((item) => {
+    if (/^\d{4}$/.test(item)) { result.ano = item; return; }
+    if (/km$/i.test(item)) { result.km = item.replace(/\s*km$/i, '').replace(/\./g, '').trim(); return; }
+    if (CAMBIO_OPTIONS.includes(item)) { result.cambio = item; return; }
+    if (COMBUSTIVEL_OPTIONS.includes(item)) { result.combustivel = item; return; }
+    if (TIPO_OPTIONS.includes(item)) { result.tipo = item; return; }
+    leftover.push(item);
+  });
+
+  result.cor = leftover.join(' ');
+  return result;
+}
+
+// ============ PRÉVIA DO CARD (mesmo visual do site) ============
+function renderPreviewCard(car) {
+  const firstImg = (car.images || []).find((src) => src.indexOf('COLE-AQUI') !== 0);
+  return `
+    <div class="car-card-preview">
+      <div class="car-media-preview">
+        ${car.badge ? `<span class="car-badge-preview">${car.badge}</span>` : ''}
+        ${firstImg ? `<img src="${firstImg}" alt="">` : 'Sem foto ainda'}
+      </div>
+      <div class="car-body-preview">
+        <h3 class="car-title-preview">${car.title || 'Nome do carro'}</h3>
+        <div>
+          <span class="price-label-preview">A partir de</span>
+          <span class="car-price-preview">${car.price || 'R$ —'}</span>
+        </div>
+        <div class="car-meta-preview">${(car.meta || []).map((m) => `<span>${m}</span>`).join('')}</div>
+        <p class="car-desc-preview">${car.desc || 'A descrição aparece aqui.'}</p>
+        <button type="button" class="btn btn-outline btn-block">Ver informações</button>
+      </div>
+    </div>
+  `;
+}
+
+function updateLivePreview() {
+  const car = buildCarObject(readForm(), editingId !== null ? editingId : '—');
+  document.getElementById('livePreview').innerHTML = renderPreviewCard(car);
+}
+
+// ============ CARROS NO ESTOQUE (persistidos no navegador) ============
+let stagedCars = [];
+let originalFileText = null;
+let originalFileName = 'index.html';
+let editingId = null;
+
+try {
+  const savedCars = localStorage.getItem('rosaveiculos-carros-pendentes');
+  if (savedCars) stagedCars = JSON.parse(savedCars);
+  const savedOriginal = localStorage.getItem('rosaveiculos-arquivo-original');
+  if (savedOriginal) {
+    originalFileText = savedOriginal;
+    originalFileName = localStorage.getItem('rosaveiculos-arquivo-nome') || 'index.html';
+  }
+} catch (e) { /* ignora */ }
+
+function persistStaged() {
+  try { localStorage.setItem('rosaveiculos-carros-pendentes', JSON.stringify(stagedCars)); } catch (e) { /* ignora */ }
+}
+function persistOriginal() {
+  try {
+    if (originalFileText) {
+      localStorage.setItem('rosaveiculos-arquivo-original', originalFileText);
+      localStorage.setItem('rosaveiculos-arquivo-nome', originalFileName);
+    } else {
+      localStorage.removeItem('rosaveiculos-arquivo-original');
+      localStorage.removeItem('rosaveiculos-arquivo-nome');
+    }
+  } catch (e) { /* ignora, ex: quota excedida */ }
+}
+
+function computeNextId() {
+  if (!stagedCars.length) return 0;
+  return Math.max(...stagedCars.map((c) => Number(c.id) || 0)) + 1;
+}
+
+function renderLoadStatus() {
+  const statusEl = document.getElementById('loadStatus');
+  if (originalFileText) {
+    statusEl.innerHTML = `<strong>${originalFileName}</strong> carregado — ${stagedCars.length} carro(s) na lista de trabalho.`;
+    statusEl.classList.add('ok');
+  } else {
+    statusEl.textContent = 'Nenhum arquivo carregado ainda — você também pode já ir adicionando carros novos abaixo, sem carregar nada.';
+    statusEl.classList.remove('ok');
+  }
+}
+
+function renderStagedList() {
+  const container = document.getElementById('stagedContainer');
+  const countEl = document.getElementById('stagedCount');
+  countEl.textContent = stagedCars.length + (stagedCars.length === 1 ? ' carro' : ' carros');
+
+  if (!stagedCars.length) {
+    container.innerHTML = '<div class="staged-empty">Nenhum carro ainda. Carregue o estoque atual acima ou adicione um novo pelo formulário.</div>';
+    return;
+  }
+
+  container.innerHTML = `<div class="staged-grid">${stagedCars.map((c) => `
+    <div class="staged-card">
+      <div class="staged-actions">
+        <button type="button" class="staged-edit" data-id="${c.id}" aria-label="Editar este carro">${ICON_EDIT}</button>
+        <button type="button" class="staged-remove" data-id="${c.id}" aria-label="Remover este carro">${ICON_X}</button>
+      </div>
+      ${renderPreviewCard(c)}
+    </div>
+  `).join('')}</div>`;
+
+  container.querySelectorAll('.staged-edit').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const car = stagedCars.find((c) => String(c.id) === btn.dataset.id);
+      if (car) enterEditMode(car);
+    });
+  });
+
+  container.querySelectorAll('.staged-remove').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = stagedCars.findIndex((c) => String(c.id) === btn.dataset.id);
+      if (idx === -1) return;
+      if (editingId !== null && String(editingId) === btn.dataset.id) exitEditMode();
+      stagedCars.splice(idx, 1);
+      persistStaged();
+      renderStagedList();
+      renderLoadStatus();
+      renderCodeOutput();
+    });
+  });
+}
+
+// ============ MODO DE EDIÇÃO ============
+function enterEditMode(car) {
+  editingId = car.id;
+
+  document.getElementById('fMarca').value = car.badge || '';
+
+  const titleMatch = (car.title || '').match(/^(.*?)\s+(\d{4})$/);
+  document.getElementById('fModelo').value = titleMatch ? titleMatch[1] : (car.title || '');
+
+  const metaFields = parseMetaFields(car.meta);
+  document.getElementById('fAno').value = titleMatch ? titleMatch[2] : metaFields.ano;
+  document.getElementById('fCor').value = metaFields.cor;
+  document.getElementById('fKm').value = metaFields.km;
+  document.getElementById('fTipo').value = metaFields.tipo;
+  document.getElementById('fCambio').value = metaFields.cambio;
+  document.getElementById('fCombustivel').value = metaFields.combustivel;
+
+  document.getElementById('fPreco').value = (car.price || '').replace(/\D/g, '');
+  document.getElementById('fDesc').value = car.desc || '';
+
+  loadPhotosFromCar(car);
+  updateFormModeUI(car);
+  updateLivePreview();
+
+  document.getElementById('carForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function exitEditMode() {
+  editingId = null;
+  resetForm();
+  updateFormModeUI(null);
+}
+
+function updateFormModeUI(car) {
+  const banner = document.getElementById('editBanner');
+  const bannerText = document.getElementById('editBannerText');
+  const submitBtn = document.getElementById('submitBtn');
+
+  if (car) {
+    banner.classList.add('show');
+    bannerText.textContent = 'Editando: ' + (car.title || 'carro sem nome');
+    submitBtn.textContent = 'Salvar alterações';
+  } else {
+    banner.classList.remove('show');
+    submitBtn.textContent = 'Adicionar carro à lista';
+  }
+}
+
+// ============ CARREGAR O ARQUIVO index.html ATUAL ============
+// Extrai o texto do array "const CARS = [ ... ]" de dentro do HTML,
+// contando abre/fecha colchetes mas ignorando o que estiver dentro de
+// aspas (pra não se confundir se algum texto de descrição tiver "[" ou "]").
+function extractCarsArrayLiteral(html) {
+  const marker = 'const CARS = ';
+  const startIdx = html.indexOf(marker);
+  if (startIdx === -1) return null;
+  const bracketStart = html.indexOf('[', startIdx);
+  if (bracketStart === -1) return null;
+
+  let depth = 0;
+  let inString = false;
+  let quoteChar = '';
+  let i = bracketStart;
+
+  for (; i < html.length; i++) {
+    const ch = html[i];
+    const prevCh = html[i - 1];
+
+    if (inString) {
+      if (ch === quoteChar && prevCh !== '\\') inString = false;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') {
+      inString = true;
+      quoteChar = ch;
+      continue;
+    }
+    if (ch === '[') depth++;
+    else if (ch === ']') {
+      depth--;
+      if (depth === 0) { i++; break; }
+    }
+  }
+
+  if (depth !== 0) return null;
+  return { text: html.slice(bracketStart, i), start: bracketStart, end: i };
+}
+
+function parseCarsFromHtml(html) {
+  const span = extractCarsArrayLiteral(html);
+  if (!span) return null;
+  try {
+    const arr = new Function('return ' + span.text)();
+    if (!Array.isArray(arr)) return null;
+    return { cars: arr, span: span };
+  } catch (e) {
+    return null;
+  }
+}
+
+document.getElementById('loadTriggerBtn').addEventListener('click', () => {
+  document.getElementById('loadFileInput').click();
+});
+
+document.getElementById('loadFileInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const errorBox = document.getElementById('loadError');
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    const html = String(reader.result);
+    const parsed = parseCarsFromHtml(html);
+    if (!parsed) {
+      errorBox.classList.add('show');
+      return;
+    }
+    errorBox.classList.remove('show');
+
+    originalFileText = html;
+    originalFileName = file.name;
+    stagedCars = parsed.cars;
+    editingId = null;
+
+    persistOriginal();
+    persistStaged();
+    renderLoadStatus();
+    renderStagedList();
+    renderCodeOutput();
+    updateFormModeUI(null);
+  };
+  reader.readAsText(file);
+});
+
+// ============ FORMULÁRIO: ADICIONAR / SALVAR / LIMPAR ============
+function resetForm() {
+  document.getElementById('carForm').reset();
+  photoState.fill(null);
+  renderPhotoGrid();
+  updateLivePreview();
+}
+
+document.getElementById('carForm').addEventListener('input', updateLivePreview);
+
+document.getElementById('carForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = readForm();
+  const errorBox = document.getElementById('formError');
+
+  if (!data.marca || !data.modelo || !data.ano || !data.preco) {
+    errorBox.classList.add('show');
+    return;
+  }
+  errorBox.classList.remove('show');
+
+  if (editingId !== null) {
+    const updatedCar = buildCarObject(data, editingId);
+    const idx = stagedCars.findIndex((c) => c.id === editingId);
+    if (idx !== -1) stagedCars[idx] = updatedCar;
+    editingId = null;
+  } else {
+    const car = buildCarObject(data, computeNextId());
+    stagedCars.push(car);
+  }
+
+  persistStaged();
+  renderStagedList();
+  renderLoadStatus();
+  renderCodeOutput();
+  resetForm();
+  updateFormModeUI(null);
+});
+
+document.getElementById('clearFormBtn').addEventListener('click', () => {
+  exitEditMode();
+});
+
+document.getElementById('cancelEditBtn').addEventListener('click', () => {
+  exitEditMode();
+});
+
+document.getElementById('clearStagedBtn').addEventListener('click', () => {
+  if (!stagedCars.length && !originalFileText) return;
+  const msg = 'Isso limpa todos os carros da lista de trabalho' +
+    (originalFileText ? ' e esquece o arquivo carregado' : '') +
+    '. Não afeta o que já está publicado no site até você baixar e subir um arquivo novo. Continuar?';
+  if (!window.confirm(msg)) return;
+
+  stagedCars = [];
+  originalFileText = null;
+  originalFileName = 'index.html';
+  editingId = null;
+
+  persistStaged();
+  persistOriginal();
+  renderLoadStatus();
+  renderStagedList();
+  renderCodeOutput();
+  updateFormModeUI(null);
+});
+
+// ============ GERAÇÃO DO CÓDIGO / ARQUIVO ============
+function jsStringLiteral(str) {
+  return "'" + String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+}
+
+function carToCodeBlock(car) {
+  const metaStr = (car.meta || []).map(jsStringLiteral).join(', ');
+  const imagesStr = (car.images || []).length
+    ? car.images.map((img) => '      ' + jsStringLiteral(img)).join(',\n')
+    : "      'COLE-AQUI-O-LINK-DA-FOTO-1'";
+  return `  {
+    id: ${car.id},
+    badge: ${jsStringLiteral(car.badge)},
+    title: ${jsStringLiteral(car.title)},
+    price: ${jsStringLiteral(car.price)},
+    meta: [${metaStr}],
+    desc: ${jsStringLiteral(car.desc)},
+    images: [
+${imagesStr}
+    ],
+    wa: ${jsStringLiteral(car.wa)}
+  }`;
+}
+
+function generateUpdatedFile() {
+  if (!originalFileText) return null;
+  const span = extractCarsArrayLiteral(originalFileText);
+  if (!span) return null;
+  const newArrayText = '[\n' + stagedCars.map(carToCodeBlock).join(',\n') + '\n]';
+  return originalFileText.slice(0, span.start) + newArrayText + originalFileText.slice(span.end);
+}
+
+function renderCodeOutput() {
+  const downloadSection = document.getElementById('downloadSection');
+  const snippetSection = document.getElementById('snippetSection');
+  const emptyHint = document.getElementById('emptyExportHint');
+  const warning = document.getElementById('placeholderWarning');
+  const rawDetails = document.getElementById('rawCodeDetails');
+  const rawOutput = document.getElementById('rawCodeOutput');
+  const snippetOutput = document.getElementById('codeOutput');
+
+  const hasPlaceholder = stagedCars.some((c) => (c.images || []).some((img) => img.indexOf('COLE-AQUI') === 0));
+  warning.style.display = hasPlaceholder ? 'block' : 'none';
+
+  const codeText = stagedCars.length ? stagedCars.map(carToCodeBlock).join(',\n') + ',' : '';
+  rawOutput.value = codeText;
+
+  if (originalFileText && stagedCars.length) {
+    downloadSection.style.display = 'block';
+    snippetSection.style.display = 'none';
+    emptyHint.style.display = 'none';
+    rawDetails.style.display = 'block';
+  } else if (!originalFileText && stagedCars.length) {
+    downloadSection.style.display = 'none';
+    snippetSection.style.display = 'block';
+    emptyHint.style.display = 'none';
+    rawDetails.style.display = 'none';
+    snippetOutput.value = codeText;
+  } else {
+    downloadSection.style.display = 'none';
+    snippetSection.style.display = 'none';
+    emptyHint.style.display = 'block';
+    rawDetails.style.display = 'none';
+  }
+}
+
+document.getElementById('downloadFileBtn').addEventListener('click', () => {
+  const updated = generateUpdatedFile();
+  if (!updated) return;
+  const blob = new Blob([updated], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = originalFileName || 'index.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+// ============ COPIAR CÓDIGO ============
+function wireCopyButton(buttonId, textareaId, feedbackId) {
+  const btn = document.getElementById(buttonId);
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const box = document.getElementById(textareaId);
+    if (!box.value) return;
+    const feedback = document.getElementById(feedbackId);
+    try {
+      await navigator.clipboard.writeText(box.value);
+    } catch (e) {
+      box.select();
+      document.execCommand('copy');
+    }
+    if (feedback) {
+      feedback.classList.add('show');
+      setTimeout(() => feedback.classList.remove('show'), 1800);
+    }
+  });
+}
+wireCopyButton('copyCodeBtn', 'codeOutput', 'copyFeedback');
+
+// ============ INICIALIZAÇÃO ============
+renderPhotoGrid();
+updateLivePreview();
+renderLoadStatus();
+renderStagedList();
+renderCodeOutput();
+updateFormModeUI(null);
+</script>
+</body>
+</html>

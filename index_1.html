@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RosaVeículos — Carros usados revisados em Campinas</title>
+<meta name="description" content="Concessionária de carros usados em Campinas. Revisão completa, procedência verificada e financiamento facilitado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ============ TOKENS ============ */
+:root {
+  --blue: #0D6EFD;
+  --blue-dark: #084298;
+  --blue-light: #EAF2FF;
+  --blue-lighter: #F5F9FF;
+  --blue-border: #CFE0FF;
+
+  --ink: #12151C;
+  --gray-700: #3F4552;
+  --gray-500: #68707C;
+  --gray-300: #D9E0E8;
+  --white: #FFFFFF;
+  --bg-alt: #F7F9FC;
+
+  --whatsapp: #25D366;
+  --whatsapp-dark: #1EBE57;
+  --gmail-red: #EA4335;
+  --gmail-red-dark: #C5301D;
+
+  --pure-white: #FFFFFF;
+  --blue-text: var(--blue-dark);
+  --header-solid-rgb: 255, 255, 255;
+  --error-bg: #FDECEC;
+  --error-text: #B3261E;
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+
+  --shadow-sm: 0 1px 3px rgba(18, 21, 28, 0.06);
+  --shadow-md: 0 6px 24px rgba(13, 110, 253, 0.10);
+
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --header-h: 72px;
+  --container-w: 1180px;
+  --container-w-wide: 1540px;
+}
+
+/* ============ MODO ESCURO ============ */
+body.dark-mode {
+  --ink: #EEF1F6;
+  --gray-700: #C7CDD6;
+  --gray-500: #8B94A3;
+  --gray-300: #262B35;
+  --white: #12151C;
+  --bg-alt: #0C0F15;
+
+  --blue-light: #16233D;
+  --blue-lighter: #10192A;
+  --blue-border: #2C4A78;
+  --blue-text: #7FB0FF;
+
+  --header-solid-rgb: 18, 21, 28;
+  --error-bg: #3A1614;
+  --error-text: #FF8A80;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+body.dark-mode .eyebrow { color: var(--blue-text); }
+body, .site-header, .logo, .nav-toggle span, .nav-toggle::before, .nav-toggle::after {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--gray-700);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+section { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+.container {
+  width: 100%;
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.container-wide {
+  width: 100%;
+  max-width: var(--container-w-wide);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.section-head {
+  max-width: 620px;
+  margin-bottom: 44px;
+}
+.section-head h2 {
+  font-size: clamp(26px, 3.2vw, 34px);
+  margin-top: 10px;
+}
+.section-head p {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--gray-500);
+}
+.section-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+.section-head-row .section-head { margin-bottom: 0; }
+
+/* focus visibility for keyboard users */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ============ BUTTONS ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--blue); color: var(--pure-white); }
+.btn-primary:hover { background: var(--blue-dark); }
+
+.btn-outline { background: transparent; border-color: var(--blue-border); color: var(--blue-text); }
+.btn-outline:hover { background: var(--blue-light); }
+
+.btn-whatsapp { background: var(--whatsapp); color: var(--pure-white); }
+.btn-whatsapp:hover { background: var(--whatsapp-dark); }
+
+.btn-gmail { background: var(--gmail-red); color: var(--pure-white); }
+.btn-gmail:hover { background: var(--gmail-red-dark); }
+
+.btn-ghost { background: var(--bg-alt); color: var(--gray-700); border-color: var(--gray-300); }
+.btn-ghost:hover { background: var(--blue-light); color: var(--blue-text); }
+
+.btn-block { width: 100%; }
+.btn-lg { padding: 15px 24px; font-size: 15.5px; }
+
+/* ============ HEADER ============ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: rgba(var(--header-solid-rgb), 0.92);
+  backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--gray-300);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.site-header .container { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+.logo-rosa { color: var(--blue); }
+
+.main-nav ul { display: flex; align-items: center; gap: 8px; }
+.main-nav a {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--gray-700);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.main-nav a:hover { background: var(--blue-light); color: var(--blue-text); }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.header-actions > * { flex-shrink: 0; }
+.header-cta-icon { display: none; }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.nav-toggle span, .nav-toggle::before, .nav-toggle::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--ink);
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+.nav-toggle::before { transform: translateY(-6px); position: absolute; }
+.nav-toggle::after { transform: translateY(6px); position: absolute; }
+
+/* ============ ALTERNAR MODO ESCURO ============ */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gray-300);
+  background: var(--white);
+  color: var(--gray-700);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.theme-toggle:hover { background: var(--blue-light); color: var(--blue-text); border-color: var(--blue-border); }
+.theme-toggle-icon { display: flex; }
+
+/* Header transparente sobre imagem de fundo (usado na home, antes do scroll) */
+@media (min-width: 681px) {
+  .site-header.is-transparent {
+    background: transparent;
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+  }
+  .site-header.is-transparent .logo,
+  .site-header.is-transparent .logo-veiculos { color: var(--pure-white); }
+  .site-header.is-transparent .logo-rosa { color: #BFDAFF; }
+  .site-header.is-transparent .main-nav a { color: rgba(255, 255, 255, 0.9); }
+  .site-header.is-transparent .main-nav a:hover { background: rgba(255, 255, 255, 0.14); color: var(--pure-white); }
+  .site-header.is-transparent .nav-toggle { border-color: rgba(255, 255, 255, 0.5); }
+  .site-header.is-transparent .nav-toggle span,
+  .site-header.is-transparent .nav-toggle::before,
+  .site-header.is-transparent .nav-toggle::after { background: var(--pure-white); }
+  .site-header.is-transparent .theme-toggle {
+    background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.4); color: var(--pure-white);
+  }
+  .site-header.is-transparent .theme-toggle:hover { background: rgba(255, 255, 255, 0.2); }
+}
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  padding: 140px 0 80px;
+  background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/2022%20Porsche%20911%20(992)%20Sport%20Classic.jpg?width=1920');
+  background-size: cover;
+  background-position: center 40%;
+  color: var(--pure-white);
+  overflow: hidden;
+  margin-top: calc(-1 * var(--header-h));
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 10, 20, 0.6) 0%, rgba(6, 10, 20, 0.72) 55%, rgba(6, 10, 20, 0.92) 100%);
+  z-index: 0;
+}
+.hero .container { position: relative; z-index: 1; padding-top: var(--header-h); }
+.hero-inner { max-width: 720px; margin: 0 auto; text-align: center; text-transform: uppercase; }
+.hero-inner .eyebrow { color: #8FBBFF; }
+.hero h1 { font-size: clamp(32px, 5vw, 50px); margin-top: 16px; color: var(--pure-white); letter-spacing: 0.01em; }
+.hero p.lead {
+  margin-top: 18px;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-cta { margin-top: 32px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.hero .btn-outline { border-color: rgba(255, 255, 255, 0.4); color: var(--pure-white); }
+.hero .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+
+.stats-bar {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+.stat { padding: 22px 16px; text-align: center; border-right: 1px solid rgba(255, 255, 255, 0.18); }
+.stat:last-child { border-right: none; }
+.stat strong { display: block; font-family: var(--font-display); font-size: 24px; color: #9CC3FF; }
+.stat span { font-size: 13px; color: rgba(255, 255, 255, 0.78); }
+
+/* ============ CABEÇALHO DE PÁGINA SIMPLES (estoque / oferta) ============ */
+.page-banner {
+  padding: 64px 0 48px;
+  background: var(--blue-lighter);
+  border-bottom: 1px solid var(--gray-300);
+  text-align: center;
+}
+.page-banner .eyebrow { justify-content: center; }
+.page-banner h1 { font-size: clamp(28px, 4vw, 40px); margin-top: 10px; }
+.page-banner p { margin-top: 12px; color: var(--gray-500); font-size: 16px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+/* ============ DIFERENCIAIS ============ */
+.diferenciais { padding: 80px 0; }
+.dif-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.dif-card { padding: 26px 22px; border: 1px solid var(--gray-300); border-radius: var(--radius-lg); background: var(--white); }
+.dif-icon {
+  width: 42px; height: 42px; border-radius: var(--radius-sm); background: var(--blue-light);
+  display: flex; align-items: center; justify-content: center; color: var(--blue-text); margin-bottom: 16px;
+}
+.dif-card h3 { font-size: 16.5px; margin-bottom: 8px; }
+.dif-card p { font-size: 14.5px; color: var(--gray-500); }
+
+/* ============ ESTOQUE / GALERIA ============ */
+.estoque { padding: 80px 0; background: var(--bg-alt); border-top: 1px solid var(--gray-300); border-bottom: 1px solid var(--gray-300); }
+.estoque-page-section { padding: 56px 0 88px; }
+
+.car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.car-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+
+.car-card {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.car-card:hover { border-color: var(--blue-border); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.car-media { position: relative; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: var(--bg-alt); }
+.car-media img { width: 100%; height: 100%; object-fit: cover; }
+
+.car-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: #FFFFFF; border: 1px solid #CFE0FF; color: #084298;
+  font-size: 12px; font-weight: 600; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+}
+.car-photos-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(18, 21, 28, 0.55); color: var(--pure-white);
+  font-size: 11.5px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 999px;
+}
+
+.car-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.car-title { font-size: 21px; text-transform: uppercase; letter-spacing: 0.01em; }
+.price-block { display: flex; flex-direction: column; gap: 1px; }
+.price-label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-500); }
+.car-price { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--blue-text); }
+
+.car-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.car-meta span {
+  font-size: 12.5px; text-transform: uppercase; color: var(--gray-500);
+  background: var(--bg-alt); border: 1px solid var(--gray-300);
+  padding: 3px 9px; border-radius: 999px;
+}
+.car-desc { font-size: 14px; color: var(--gray-500); flex: 1; }
+.car-body .btn { margin-top: 4px; text-transform: uppercase; }
+
+.estoque-footer { margin-top: 36px; text-align: center; }
+.estoque-footer p { font-size: 14.5px; color: var(--gray-500); }
+
+/* Card levemente mais compacto quando exibido 5 por linha */
+.car-grid-5 .car-title { font-size: 17px; }
+.car-grid-5 .car-price { font-size: 19px; }
+.car-grid-5 .car-body { padding: 16px; gap: 8px; }
+.car-grid-5 .car-desc { font-size: 13px; }
+
+/* ============ LOCALIZAÇÃO ============ */
+.localizacao { padding: 80px 0; }
+.loc-grid { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 32px; align-items: stretch; }
+.loc-info { border: 1px solid var(--gray-300); border-radius: var(--radius-lg); padding: 28px; background: var(--bg-alt); }
+.loc-info h3 { font-size: 19px; margin-bottom: 18px; }
+.loc-item { display: flex; gap: 12px; margin-bottom: 18px; }
+.loc-item:last-child { margin-bottom: 0; }
+.loc-item .ico {
+  width: 34px; height: 34px; flex-shrink: 0; border-radius: var(--radius-sm); background: var(--blue-light);
+  color: var(--blue-text); display: flex; align-items: center; justify-content: center;
+}
+.loc-item strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 2px; }
+.loc-item span, .loc-item a { font-size: 14px; color: var(--gray-500); }
+.loc-item a:hover { color: var(--blue-text); }
+
+.map-frame { border: 1px solid var(--gray-300); border-radius: var(--radius-lg); overflow: hidden; min-height: 340px; }
+.map-frame iframe { width: 100%; height: 100%; min-height: 340px; border: 0; }
+
+/* ============ VENDER ============ */
+.vender { padding: 80px 0; background: var(--blue-dark); color: var(--pure-white); }
+.vender-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+.vender h2 { color: var(--pure-white); font-size: clamp(24px, 3vw, 32px); }
+.vender .eyebrow { color: #9CC3FF; }
+.vender p { margin-top: 14px; color: #D7E6FF; font-size: 15.5px; max-width: 480px; }
+.vender-steps { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.vender-steps li { display: flex; gap: 10px; font-size: 14.5px; color: #D7E6FF; }
+.vender-steps svg { flex-shrink: 0; color: #9CC3FF; margin-top: 2px; }
+.vender-cta { margin-top: 28px; }
+.vender-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); border-radius: var(--radius-lg); padding: 28px; }
+.vender-card h4 { color: var(--pure-white); font-size: 16px; margin-bottom: 14px; }
+.vender-card ul { display: flex; flex-direction: column; gap: 12px; }
+.vender-card li { display: flex; justify-content: space-between; font-size: 14px; color: #D7E6FF; border-bottom: 1px dashed rgba(255,255,255,0.16); padding-bottom: 12px; }
+.vender-card li:last-child { border-bottom: none; padding-bottom: 0; }
+.vender-card li strong { color: var(--pure-white); font-weight: 600; }
+
+/* ============ CADASTRO ============ */
+.cadastro { padding: 80px 0; }
+.cadastro-box {
+  max-width: 640px; margin: 0 auto; text-align: center;
+  border: 1px solid var(--gray-300); border-radius: var(--radius-lg); padding: 44px 36px; background: var(--blue-lighter);
+}
+.cadastro-box h2 { font-size: clamp(22px, 3vw, 28px); }
+.cadastro-box p { margin-top: 10px; color: var(--gray-500); font-size: 15px; }
+.cadastro-form { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; }
+.cadastro-form input, .cadastro-form select {
+  flex: 1; min-width: 160px; padding: 12px 14px; border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md); background: var(--white); font-size: 14.5px;
+}
+.cadastro-form input:focus, .cadastro-form select:focus { border-color: var(--blue); }
+.cadastro-note { margin-top: 14px; font-size: 12.5px; color: var(--gray-500); }
+.form-success {
+  display: none; margin-top: 18px; padding: 12px 16px; background: var(--white);
+  border: 1px solid var(--blue-border); border-radius: var(--radius-md); color: var(--blue-text);
+  font-size: 14px; font-weight: 500;
+}
+.form-success.show { display: block; }
+
+/* ============ FOOTER ============ */
+.site-footer { padding: 56px 0 28px; border-top: 1px solid var(--gray-300); }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 32px; }
+.footer-brand .logo { margin-bottom: 12px; }
+.footer-brand p { font-size: 14px; color: var(--gray-500); max-width: 320px; }
+.footer-col h4 { font-size: 14px; margin-bottom: 14px; color: var(--ink); }
+.footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+.footer-col a, .footer-col span { font-size: 14px; color: var(--gray-500); }
+.footer-col a:hover { color: var(--blue-text); }
+.footer-bottom {
+  padding-top: 24px; border-top: 1px solid var(--gray-300); display: flex; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--gray-500);
+}
+
+/* ============ WHATSAPP FLOAT ============ */
+.wa-float {
+  position: fixed; bottom: 22px; right: 22px; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--whatsapp); color: var(--pure-white); display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md); z-index: 90; transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.wa-float:hover { background: var(--whatsapp-dark); transform: translateY(-2px); }
+
+/* ============ MODAL DE DETALHES DO CARRO ============ */
+body.modal-open { overflow: hidden; }
+
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(8, 12, 20, 0.6);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.18s ease;
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal-box {
+  position: relative; background: var(--white); border-radius: var(--radius-lg);
+  width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(8, 12, 20, 0.35);
+  transform: translateY(12px); transition: transform 0.18s ease;
+}
+.modal-overlay.open .modal-box { transform: translateY(0); }
+
+.modal-close {
+  position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--white); border: 1px solid var(--gray-300); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 5; transition: background-color 0.15s ease;
+}
+.modal-close:hover { background: var(--blue-light); }
+
+/* Slideshow do modal */
+.modal-media { position: relative; aspect-ratio: 16 / 9; background: #0A0D12; overflow: hidden; }
+.modal-slide {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.modal-slide.active { opacity: 1; }
+.modal-media .car-badge { z-index: 4; }
+
+.modal-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+  width: 34px; height: 34px; border-radius: 50%; border: none;
+  background: rgba(255, 255, 255, 0.85); color: #12151C;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.modal-arrow:hover { background: var(--pure-white); }
+.modal-arrow-prev { left: 12px; }
+.modal-arrow-next { right: 12px; }
+
+.modal-dots { position: absolute; bottom: 12px; left: 0; right: 0; z-index: 4; display: flex; justify-content: center; gap: 6px; }
+.modal-dot { width: 7px; height: 7px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.5); cursor: pointer; padding: 0; }
+.modal-dot.active { background: var(--pure-white); }
+
+.modal-content { padding: 26px 28px 30px; }
+.modal-content .eyebrow { display: block; }
+.modal-content .car-title { font-size: 27px; margin-top: 6px; }
+.modal-content .price-block { margin-top: 8px; }
+.modal-content .car-price { font-size: 26px; }
+.modal-content .car-meta { margin-top: 16px; }
+.modal-desc { margin-top: 18px; font-size: 14.5px; color: var(--gray-500); }
+.modal-content .btn { text-transform: uppercase; }
+.modal-actions { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+
+/* ============ PÁGINA DE OFERTA ============ */
+.oferta-section { padding: 56px 0 96px; }
+.oferta-layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 32px; align-items: start; }
+
+.oferta-car-card { border: 1px solid var(--gray-300); border-radius: var(--radius-lg); overflow: hidden; background: var(--white); position: sticky; top: calc(var(--header-h) + 24px); }
+.oferta-car-media { aspect-ratio: 4 / 3; position: relative; }
+.oferta-car-media img { width: 100%; height: 100%; object-fit: cover; }
+.oferta-car-info { padding: 20px; }
+.oferta-car-info .car-title { font-size: 19px; }
+.oferta-car-info .car-price { font-size: 20px; }
+.oferta-car-info .car-meta { margin-top: 10px; }
+.oferta-car-info .car-desc { margin-top: 14px; }
+
+.oferta-form-box { border: 1px solid var(--gray-300); border-radius: var(--radius-lg); padding: 32px; background: var(--white); }
+.oferta-form-box h2 { font-size: clamp(20px, 2.6vw, 25px); }
+.oferta-form-box > p { margin-top: 8px; color: var(--gray-500); font-size: 14.5px; }
+
+.field-group { margin-top: 20px; }
+.field-label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.oferta-form-box input,
+.oferta-form-box select,
+.oferta-form-box textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--gray-300); border-radius: var(--radius-md);
+  background: var(--white); font-size: 14.5px;
+}
+.oferta-form-box textarea { resize: vertical; min-height: 96px; }
+.oferta-form-box input:focus, .oferta-form-box select:focus, .oferta-form-box textarea:focus { border-color: var(--blue); }
+
+.channel-choice { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--gray-300); }
+.channel-choice p { font-size: 13.5px; color: var(--gray-500); margin-bottom: 14px; }
+.channel-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-error {
+  display: none; margin-top: 14px; padding: 10px 14px; border-radius: var(--radius-md);
+  background: var(--error-bg); color: var(--error-text); font-size: 13.5px;
+}
+.field-error.show { display: block; }
+.oferta-back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--gray-500); margin-bottom: 20px; }
+.oferta-back:hover { color: var(--blue-text); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1280px) {
+  .car-grid-5 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .dif-grid { grid-template-columns: repeat(2, 1fr); }
+  .car-grid { grid-template-columns: repeat(2, 1fr); }
+  .car-grid-5 { grid-template-columns: repeat(2, 1fr); }
+  .loc-grid { grid-template-columns: 1fr; }
+  .vender-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .oferta-layout { grid-template-columns: 1fr; }
+  .oferta-car-card { position: static; }
+}
+
+@media (max-width: 680px) {
+  .main-nav {
+    position: fixed; top: var(--header-h); left: 0; right: 0; background: var(--white);
+    border-bottom: 1px solid var(--gray-300); box-shadow: var(--shadow-sm);
+    transform: translateY(-8px); opacity: 0; pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .main-nav.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .main-nav ul { flex-direction: column; align-items: stretch; padding: 12px; gap: 4px; }
+  .main-nav a { padding: 14px 14px; color: var(--gray-700) !important; }
+  .main-nav a:hover { background: var(--blue-light) !important; color: var(--blue-text) !important; }
+  .nav-toggle { display: flex; }
+
+  /* Ver estoque vira um botão redondo só com ícone, em vez de sumir */
+  .header-actions .btn-primary.header-cta {
+    width: 40px; height: 40px; padding: 0; border-radius: 50%; justify-content: center;
+  }
+  .header-cta-icon { display: flex; }
+  .header-cta-label { display: none; }
+
+  .theme-toggle { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; }
+  .theme-toggle-label { display: none; }
+
+  :root { --header-h: 64px; }
+  .container, .container-wide { padding: 0 18px; }
+
+  /* Hero mais enxuto no celular */
+  .hero { min-height: 0; padding: 92px 0 48px; }
+  .stats-bar { grid-template-columns: 1fr; margin-top: 36px; }
+  .stat { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.18); padding: 16px; }
+  .stat:last-child { border-bottom: none; }
+
+  /* Menos espaço vazio entre seções */
+  .diferenciais, .estoque, .localizacao, .vender, .cadastro { padding: 48px 0; }
+  .estoque-page-section { padding: 36px 0 52px; }
+  .oferta-section { padding: 36px 0 56px; }
+  .page-banner { padding: 40px 0 32px; }
+  .section-head { margin-bottom: 32px; }
+  .section-head-row { align-items: flex-start; }
+  .section-head-row .btn { width: 100%; justify-content: center; }
+
+  .dif-grid { grid-template-columns: 1fr; }
+  .dif-card { padding: 20px 18px; }
+
+  .car-grid { grid-template-columns: 1fr; gap: 16px; }
+  .car-grid-5 { grid-template-columns: 1fr; gap: 16px; }
+  /* Card volta ao tamanho normal de leitura quando fica sozinho por linha */
+  .car-grid-5 .car-title { font-size: 21px; }
+  .car-grid-5 .car-price { font-size: 22px; }
+  .car-grid-5 .car-body { padding: 20px; gap: 10px; }
+  .car-grid-5 .car-desc { font-size: 14px; }
+
+  .loc-info { padding: 22px; }
+  .map-frame, .map-frame iframe { min-height: 260px; }
+
+  .vender-card li { flex-direction: column; align-items: flex-start; gap: 2px; }
+
+  .cadastro-box { padding: 32px 22px; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .site-footer { padding: 40px 0 24px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+  .cadastro-form { flex-direction: column; }
+  .field-row { grid-template-columns: 1fr; }
+  .channel-buttons { grid-template-columns: 1fr; }
+  .oferta-form-box { padding: 22px 20px; }
+
+  /* Modal vira uma folha que sobe da base da tela — mais natural de usar no celular */
+  .modal-overlay { padding: 0; align-items: flex-end; }
+  .modal-box { max-width: 100%; max-height: 94vh; border-radius: 18px 18px 0 0; }
+  .modal-content { padding: 20px 18px 26px; }
+  .modal-content .car-title { font-size: 22px; }
+  .modal-content .car-price { font-size: 22px; }
+  .modal-close { width: 38px; height: 38px; }
+  .modal-arrow { width: 38px; height: 38px; }
+  .modal-dot { width: 20px; height: 20px; padding: 0; background: transparent; display: flex; align-items: center; justify-content: center; }
+  .modal-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); transition: background-color 0.15s ease, transform 0.15s ease; }
+  .modal-dot.active { background: transparent; }
+  .modal-dot.active::before { background: var(--pure-white); transform: scale(1.15); }
+}
+
+/* ============ VIEWS (páginas dentro do mesmo arquivo) ============ */
+.view { display: none; }
+.view.active { display: block; }
+</style>
+</head>
+<body>
+
+<header class="site-header is-transparent" id="siteHeader">
+  <div class="container">
+    <a href="#inicio" class="logo" data-home-anchor><span class="logo-rosa">Rosa</span><span class="logo-veiculos">Veículos</span></a>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="#inicio" data-home-anchor>Início</a></li>
+        <li><a href="#diferenciais" data-home-anchor>Diferenciais</a></li>
+        <li><a href="#localizacao" data-home-anchor>Localização</a></li>
+        <li><a href="#vender" data-home-anchor>Vender meu carro</a></li>
+        <li><a href="#cadastro" data-home-anchor>Avisos de estoque</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#estoque-page" class="btn btn-primary header-cta" data-view="estoque">
+        <span class="header-cta-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <span class="header-cta-label">Ver estoque</span>
+      </a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Ativar modo escuro">
+        <span class="theme-toggle-icon" id="themeToggleIcon"></span>
+        <span class="theme-toggle-label" id="themeToggleLabel">Modo escuro</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================================================ -->
+  <!-- VIEW: HOME (início, diferenciais, destaques, localização, vender, cadastro) -->
+  <!-- ============================================================ -->
+  <div class="view active" id="view-home">
+
+    <!-- ============ HERO ============ -->
+    <section id="inicio" class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Concessionária em Campinas</p>
+        <h1>Carro revisado, com procedência e pronto pra rodar</h1>
+        <p class="lead">Compramos, revisamos e vendemos carros usados. Cada veículo passa por checagem mecânica e documental antes de chegar ao pátio — sem letra miúda, sem surpresa na hora da transferência.</p>
+        <div class="hero-cta">
+          <a href="#estoque-page" class="btn btn-primary" data-view="estoque">Ver carros disponíveis</a>
+          <a href="#vender" class="btn btn-outline" data-home-anchor>Quero vender meu carro</a>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat">
+            <strong>12 anos</strong>
+            <span>de mercado em Campinas</span>
+          </div>
+          <div class="stat">
+            <strong>1.400+</strong>
+            <span>carros vendidos</span>
+          </div>
+          <div class="stat">
+            <strong>4,8 / 5</strong>
+            <span>avaliação no Google</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESTOQUE (DESTAQUES) ============ -->
+    <section id="estoque" class="estoque">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head">
+            <p class="eyebrow">Estoque atual</p>
+            <h2>Alguns destaques do pátio</h2>
+            <p>Uma amostra do que temos disponível agora. O estoque completo, com todos os carros, está na página de estoque.</p>
+          </div>
+          <a href="#estoque-page" class="btn btn-outline" data-view="estoque">Ver estoque completo</a>
+        </div>
+
+        <div class="car-grid" id="estoqueDestaques"></div>
+
+        <div class="estoque-footer">
+          <p>Não achou o carro ideal? Cadastre-se lá embaixo e a gente avisa assim que entrar algo parecido.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIFERENCIAIS ============ -->
+    <section id="diferenciais" class="diferenciais">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Como trabalhamos</p>
+          <h2>O que você já sai sabendo</h2>
+          <p>Sem prometer o que não cumprimos. É assim que todo carro passa pelo pátio antes de ir pro seu nome.</p>
+        </div>
+
+        <div class="dif-grid">
+          <div class="dif-card">
+            <div class="dif-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 1 1-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 1 1 5.4-5.4l3.3-3.3-3-3-3.3 3.3Z"/></svg>
+            </div>
+            <h3>Revisão mecânica completa</h3>
+            <p>Motor, câmbio, freios e suspensão passam por um mecânico de confiança antes do carro entrar no estoque.</p>
+          </div>
+
+          <div class="dif-card">
+            <div class="dif-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Procedência verificada</h3>
+            <p>Consultamos o histórico de cada veículo antes de fechar. Se teve batida grave ou pendência, você fica sabendo antes.</p>
+          </div>
+
+          <div class="dif-card">
+            <div class="dif-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="m9 14 2 2 4-4"/></svg>
+            </div>
+            <h3>Documentação em dia</h3>
+            <p>Você sai com o carro transferido e licenciado no seu nome. A burocracia é com a gente.</p>
+          </div>
+
+          <div class="dif-card">
+            <div class="dif-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+            </div>
+            <h3>Financiamento facilitado</h3>
+            <p>Simulamos com os principais bancos na hora, sem compromisso. Você decide com a proposta em mãos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO ============ -->
+    <section id="localizacao" class="localizacao">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Onde estamos</p>
+          <h2>Venha ver o carro pessoalmente</h2>
+          <p>Fica no Jardim Novo Campos Elíseos, em Campinas, com fácil acesso pela Ruy Rodriguez. Estacionamento próprio para quem vier de carro.</p>
+        </div>
+
+        <div class="loc-grid">
+          <div class="loc-info">
+            <h3>Rosa Veículos</h3>
+
+            <div class="loc-item">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+              <div>
+                <strong>Endereço</strong>
+                <span>Av. Ruy Rodriguez, 255 — Jardim Novo Campos Elíseos, Campinas - SP</span>
+              </div>
+            </div>
+
+            <div class="loc-item">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+              <div>
+                <strong>Horário</strong>
+                <span>Segunda a sábado, das 9h às 18h</span>
+              </div>
+            </div>
+
+            <div class="loc-item">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2Z"/></svg></div>
+              <div>
+                <strong>Telefone</strong>
+                <a href="tel:+5519989372469">(19) 98937-2469</a>
+              </div>
+            </div>
+
+            <div class="loc-item">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></div>
+              <div>
+                <strong>E-mail</strong>
+                <a href="mailto:contato@rosaveiculos.com.br">contato@rosaveiculos.com.br</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14697.884086117623!2d-47.10535500000001!3d-22.932874!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c8c85aecef1c25%3A0x1370b9a258fa0431!2sAv.%20Ruy%20Rodriguez%2C%20255%20-%20Jardim%20Novo%20Campos%20Eliseos%2C%20Campinas%20-%20SP%2C%2013060-192%2C%20Brasil!5e0!3m2!1spt-BR!2sus!4v1785314041935!5m2!1spt-BR!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Localização da Rosa Veículos no Google Maps"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VENDER SEU CARRO ============ -->
+    <section id="vender" class="vender">
+      <div class="container vender-grid">
+        <div>
+          <p class="eyebrow">Vender é simples</p>
+          <h2>Quer vender ou trocar de carro?</h2>
+          <p>Avaliamos seu veículo sem compromisso e, se fechar negócio, o pagamento é à vista, no mesmo dia.</p>
+
+          <ul class="vender-steps">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Envie fotos e dados do carro pelo WhatsApp</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Fazemos uma avaliação presencial rápida</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Você recebe uma proposta na hora</li>
+          </ul>
+
+          <div class="vender-cta">
+            <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/5519989372469?text=Ol%C3%A1%2C%20quero%20vender%20meu%20carro.">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.1 1.5-.1.5-.2 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+              Chamar no WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="vender-card">
+          <h4>O que a gente avalia</h4>
+          <ul>
+            <li><span>Ano e quilometragem</span> <strong>Sempre</strong></li>
+            <li><span>Estado da lataria e pintura</span> <strong>Sempre</strong></li>
+            <li><span>Histórico de manutenção</span> <strong>Se tiver</strong></li>
+            <li><span>Pendências e multas</span> <strong>Verificamos</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CADASTRO ============ -->
+    <section id="cadastro" class="cadastro">
+      <div class="container">
+        <div class="cadastro-box">
+          <p class="eyebrow">Fique por dentro</p>
+          <h2>Quer saber quando chegar um carro novo?</h2>
+          <p>Deixa seu e-mail que a gente avisa assim que entrar um carro que combina com o que você procura.</p>
+
+          <form class="cadastro-form" id="newsletterForm">
+            <input type="text" name="nome" placeholder="Seu nome" required>
+            <input type="email" name="email" placeholder="Seu melhor e-mail" required>
+            <select name="marca">
+              <option value="">Marca de interesse (opcional)</option>
+              <option>Volkswagen</option>
+              <option>Chevrolet</option>
+              <option>Toyota</option>
+              <option>Honda</option>
+              <option>Hyundai</option>
+              <option>Jeep</option>
+              <option>Outra</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-block">Quero receber avisos</button>
+          </form>
+
+          <p class="cadastro-note">Sem spam. Só avisamos quando chegar carro novo no pátio.</p>
+          <div class="form-success" id="formSuccess">Prontinho! Você vai receber um aviso assim que chegar um carro novo.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <!-- FIM VIEW HOME -->
+
+  <!-- ============================================================ -->
+  <!-- VIEW: ESTOQUE COMPLETO -->
+  <!-- ============================================================ -->
+  <div class="view" id="view-estoque">
+    <div class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Estoque completo</p>
+        <h1>Todos os carros disponíveis agora</h1>
+        <p>Role para baixo para ver o restante do estoque. Atualizamos essa lista toda semana.</p>
+      </div>
+    </div>
+
+    <section class="estoque-page-section">
+      <div class="container-wide">
+        <div class="car-grid car-grid-5" id="estoqueCompleto"></div>
+
+        <div class="estoque-footer">
+          <p>Não achou o carro ideal? <a href="#cadastro" data-home-anchor style="color:var(--blue-text); font-weight:600;">Cadastre-se para receber avisos</a> assim que chegar algo parecido.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- FIM VIEW ESTOQUE -->
+
+  <!-- ============================================================ -->
+  <!-- VIEW: SOLICITAR UMA OFERTA -->
+  <!-- ============================================================ -->
+  <div class="view" id="view-oferta">
+    <div class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Solicitar uma oferta</p>
+        <h1>Vamos preparar sua proposta</h1>
+        <p>Preencha seus dados, escolha o carro e o canal — a gente recebe e retorna rapidinho.</p>
+      </div>
+    </div>
+
+    <section class="oferta-section">
+      <div class="container">
+        <a href="#estoque-page" class="oferta-back" data-view="estoque">← Voltar para o estoque</a>
+
+        <div class="oferta-layout">
+          <!-- Resumo do carro selecionado -->
+          <div class="oferta-car-card">
+            <div class="oferta-car-media">
+              <span class="car-badge" id="ofertaCarBadge"></span>
+              <img id="ofertaCarImg" src="" alt="">
+            </div>
+            <div class="oferta-car-info">
+              <h3 class="car-title" id="ofertaCarTitle"></h3>
+              <div class="price-block">
+                <span class="price-label">A partir de</span>
+                <span class="car-price" id="ofertaCarPrice"></span>
+              </div>
+              <div class="car-meta" id="ofertaCarMeta"></div>
+              <p class="car-desc" id="ofertaCarDesc"></p>
+            </div>
+          </div>
+
+          <!-- Formulário -->
+          <div class="oferta-form-box">
+            <h2>Seus dados</h2>
+            <p>Isso não envia nada sozinho: ao clicar em enviar, abrimos o Gmail ou o WhatsApp já com a proposta preenchida, prontos para você revisar e mandar.</p>
+
+            <form id="ofertaForm">
+              <div class="field-group">
+                <label class="field-label" for="ofertaCarroSelect">Carro de interesse</label>
+                <select id="ofertaCarroSelect"></select>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="ofertaNome">Nome</label>
+                  <input type="text" id="ofertaNome" placeholder="Seu nome completo">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ofertaTelefone">Telefone / WhatsApp</label>
+                  <input type="tel" id="ofertaTelefone" placeholder="(19) 90000-0000">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ofertaEmail">E-mail</label>
+                <input type="email" id="ofertaEmail" placeholder="seuemail@exemplo.com">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ofertaMensagem">Sua oferta ou observação (opcional)</label>
+                <textarea id="ofertaMensagem" placeholder="Ex.: tenho interesse, consigo pagar R$ X à vista. Pode ser hoje à tarde?"></textarea>
+              </div>
+
+              <div class="field-error" id="ofertaError">Preencha seu nome e ao menos um contato (telefone ou e-mail) antes de enviar.</div>
+
+              <div class="channel-choice">
+                <p>Como você prefere enviar sua proposta?</p>
+                <div class="channel-buttons">
+                  <button type="button" class="btn btn-gmail btn-lg" id="btnEnviarGmail">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.5v13a1.5 1.5 0 0 1-1.5 1.5H19V8.2l-7 5.3-7-5.3V20H3.5A1.5 1.5 0 0 1 2 18.5v-13A1.5 1.5 0 0 1 3.5 4h.7L12 10l7.8-6h.7A1.5 1.5 0 0 1 22 5.5Z"/></svg>
+                    Enviar por Gmail
+                  </button>
+                  <button type="button" class="btn btn-whatsapp btn-lg" id="btnEnviarWhats">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.1 1.5-.1.5-.2 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+                    Enviar por WhatsApp
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- FIM VIEW OFERTA -->
+
+</main>
+
+<!-- ============ MODAL DE DETALHES DO CARRO ============ -->
+<div class="modal-overlay" id="carModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Fechar detalhes">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-media">
+      <span class="car-badge" id="modalBadge"></span>
+      <div id="modalSlides" style="position:absolute; inset:0;"></div>
+    </div>
+    <div class="modal-content">
+      <p class="eyebrow">Ficha do veículo</p>
+      <h3 class="car-title" id="modalTitle"></h3>
+      <div class="price-block">
+        <span class="price-label">A partir de</span>
+        <span class="car-price" id="modalPrice"></span>
+      </div>
+      <div class="car-meta" id="modalMeta"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-block" id="modalOfferBtn">Solicitar uma oferta</button>
+        <a class="btn btn-whatsapp btn-block" id="modalWhatsBtn" target="_blank" rel="noopener">Falar sobre esse carro</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#inicio" class="logo" data-home-anchor><span class="logo-rosa">Rosa</span><span class="logo-veiculos">Veículos</span></a>
+        <p>Compra e venda de carros usados em Campinas, com revisão e procedência checadas antes de qualquer negócio.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#estoque-page" data-view="estoque">Estoque</a></li>
+          <li><a href="#diferenciais" data-home-anchor>Diferenciais</a></li>
+          <li><a href="#localizacao" data-home-anchor>Localização</a></li>
+          <li><a href="#vender" data-home-anchor>Vender meu carro</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="tel:+5519989372469">(19) 98937-2469</a></li>
+          <li><a href="mailto:contato@rosaveiculos.com.br">contato@rosaveiculos.com.br</a></li>
+          <li><span>Av. Ruy Rodriguez, 255 — Campinas, SP</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Redes sociais</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/p/Rosa-Ve%C3%ADculos-100087153451455/?locale=pt_BR" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/rosaveiculos01/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Rosa Veículos. Todos os direitos reservados.</span>
+      <span>CNPJ 44.858.174/0001-65</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5519989372469?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20queria%20falar%20com%20voc%C3%AAs." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.1 1.5-.1.5-.2 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+</a>
+
+<script>
+// Dados dos carros do estoque — usado por index.html, estoque.html e oferta.html
+const CARS = [
+  {
+    id: 0,
+    badge: 'Volkswagen',
+    title: 'Golf GTI 2019',
+    price: 'R$ 98.900',
+    meta: ['2019', '62.000 km', 'Automático', 'Gasolina'],
+    desc: 'Único dono, revisões feitas na concessionária, bancos de couro e rodas originais de fábrica.',
+    images: [
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Volkswagen%20Golf%20GTI%20(ABA-AUCHH)%20front.jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Volkswagen%20Golf%20GTI%20(ABA-AUCHH)%20rear.jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Volkswagen%20Golf%20GTI%20(ABA-AUCHH)%20interior.jpg?width=1200'
+    ],
+    wa: 'https://wa.me/5519989372469?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Golf%20GTI%202019%20que%20vi%20no%20site.'
+  },
+  {
+    id: 1,
+    badge: 'Chevrolet',
+    title: 'Onix Plus 2021',
+    price: 'R$ 68.500',
+    meta: ['2021', '34.000 km', 'Manual', 'Flex'],
+    desc: 'Completo, ar-condicionado, central multimídia com Android Auto e Apple CarPlay.',
+    images: [
+      'https://commons.wikimedia.org/wiki/Special:FilePath/2022%20Chevrolet%20Onix%20Plus%201.0%20Premier%20(front).jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/2022%20Chevrolet%20Onix%20Plus%201.0%20Premier%20(rear).jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/2022%20Chevrolet%20Onix%20Plus%201.0%20Premier%20(side).jpg?width=1200'
+    ],
+    wa: 'https://wa.me/5519989372469?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Onix%20Plus%202021%20que%20vi%20no%20site.'
+  },
+  {
+    id: 2,
+    badge: 'Toyota',
+    title: 'Corolla XEi 2018',
+    price: 'R$ 89.900',
+    meta: ['2018', '78.000 km', 'Automático', 'Flex'],
+    desc: 'Motor 2.0, câmbio automático CVT, revisões em dia com nota fiscal de todas as trocas.',
+    images: [
+      'https://commons.wikimedia.org/wiki/Special:FilePath/2018%20Toyota%20Corolla%20Altis%20(E170)%201.8%20V%20(front)%2C%20East%20Surabaya.jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/2018%20Toyota%20Corolla%20Altis%20(E170)%201.8%20V%20(rear)%2C%20East%20Surabaya.jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Toyota%20Corolla%20Altis%20ESport%20%272016%20side.jpg?width=1200'
+    ],
+    wa: 'https://wa.me/5519989372469?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Corolla%20XEi%202018%20que%20vi%20no%20site.'
+  },
+  {
+    id: 3,
+    badge: 'Honda',
+    title: 'HR-V EX 2020',
+    price: 'R$ 112.900',
+    meta: ['2020', '41.000 km', 'Automático', 'Flex'],
+    desc: 'SUV completo, teto solar, sensor de estacionamento dianteiro e traseiro.',
+    images: [
+      'https://commons.wikimedia.org/wiki/Special:FilePath/2020%20Honda%20HR-V%20EX%201.8L%20AWD%2C%201.4.20.jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/2022%20Honda%20HR-V%201.8%20EX%20(Brazil).jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/2019%20Honda%20HR-V%20Sport%20Turbo%20facelift%201.5%20Interior.jpg?width=1200'
+    ],
+    wa: 'https://wa.me/5519989372469?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20HR-V%20EX%202020%20que%20vi%20no%20site.'
+  },
+  {
+    id: 4,
+    badge: 'Hyundai',
+    title: 'HB20 Comfort 2022',
+    price: 'R$ 74.900',
+    meta: ['2022', '18.000 km', 'Manual', 'Flex'],
+    desc: 'Baixa quilometragem, ainda dentro da garantia de fábrica, primeiro dono.',
+    images: [
+      'https://commons.wikimedia.org/wiki/Special:FilePath/2023%20Hyundai%20HB20%201.0%20T-GDi%20Platinum%20Plus%20(Brazil)%20front%20view.png?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/2023%20Hyundai%20HB20%201.0%20T-GDi%20Platinum%20Plus%20(Brazil)%20rear%20view.png?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/2023%20Hyundai%20HB20%201.0%20T-GDi%20Platinum%20Plus%20(Brazil)%20interior%2001.png?width=1200'
+    ],
+    wa: 'https://wa.me/5519989372469?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20HB20%20Comfort%202022%20que%20vi%20no%20site.'
+  },
+  {
+    id: 5,
+    badge: 'Jeep',
+    title: 'Renegade Sport 2019',
+    price: 'R$ 96.500',
+    meta: ['2019', '55.000 km', 'Manual', 'Flex'],
+    desc: '4x2, central multimídia com câmera de ré, pneus trocados há menos de 6 meses.',
+    images: [
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Jeep%20Renegade%201.8%20Sport%202018%20(43134425314).jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Jeep%20Renegade%201.8%20Sport%202017%20(27736182807).jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Jeep%20Renegade%20-%20wn%C4%99trze%20(MSP16).jpg?width=1200'
+    ],
+    wa: 'https://wa.me/5519989372469?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Renegade%20Sport%202019%20que%20vi%20no%20site.'
+  }
+];
+
+// ============ ÍCONES INLINE REUTILIZADOS ============
+const ICON_CAMERA = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>';
+const ICON_CHEVRON_LEFT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+const ICON_CHEVRON_RIGHT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+const ICON_MOON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>';
+const ICON_SUN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+
+// ============ MODO ESCURO ============
+(function initThemeToggle() {
+  const toggle = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeToggleIcon');
+  const label = document.getElementById('themeToggleLabel');
+  if (!toggle) return;
+
+  function getStored() {
+    try { return localStorage.getItem('rosaveiculos-tema'); } catch (e) { return null; }
+  }
+  function store(value) {
+    try { localStorage.setItem('rosaveiculos-tema', value); } catch (e) { /* modo privado ou bloqueado, ignora */ }
+  }
+
+  function applyTheme(isDark) {
+    document.body.classList.toggle('dark-mode', isDark);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    toggle.setAttribute('aria-pressed', String(isDark));
+    toggle.setAttribute('aria-label', isDark ? 'Ativar modo claro' : 'Ativar modo escuro');
+    if (icon) icon.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+    if (label) label.textContent = isDark ? 'Modo claro' : 'Modo escuro';
+  }
+
+  const stored = getStored();
+  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(stored ? stored === 'dark' : systemPrefersDark);
+
+  toggle.addEventListener('click', () => {
+    const isDark = !document.body.classList.contains('dark-mode');
+    applyTheme(isDark);
+    store(isDark ? 'dark' : 'light');
+  });
+})();
+
+// ============ NAVEGAÇÃO ENTRE "PÁGINAS" (views) DENTRO DO MESMO ARQUIVO ============
+function showView(name) {
+  document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+  const target = document.getElementById('view-' + name);
+  if (target) target.classList.add('active');
+  window.scrollTo(0, 0);
+  updateHeaderState();
+}
+
+function updateHeaderState() {
+  const header = document.getElementById('siteHeader');
+  const home = document.getElementById('view-home');
+  if (!header || !home) return;
+  const isHome = home.classList.contains('active');
+  if (isHome && window.scrollY <= 40) header.classList.add('is-transparent');
+  else header.classList.remove('is-transparent');
+}
+window.addEventListener('scroll', updateHeaderState, { passive: true });
+
+// Links que trocam de "página" (ex.: Estoque, Solicitar oferta -> voltar)
+document.querySelectorAll('[data-view]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    showView(el.dataset.view);
+  });
+});
+
+// Links que levam a uma seção dentro da página inicial (Diferenciais, Localização, Vender, Cadastro)
+document.querySelectorAll('[data-home-anchor]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    const id = el.getAttribute('href').slice(1);
+    const home = document.getElementById('view-home');
+    const wasHome = home.classList.contains('active');
+    if (!wasHome) showView('home');
+    requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: wasHome ? 'smooth' : 'auto', block: 'start' });
+    });
+  });
+});
+
+updateHeaderState();
+
+// ============ MENU MOBILE ============
+(function initMobileNav() {
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  if (!navToggle || !mainNav) return;
+
+  navToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  mainNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+
+// ============ RENDERIZAÇÃO DOS CARDS DE CARRO ============
+function renderCarCard(car) {
+  const metaHtml = car.meta.map((m) => `<span>${m}</span>`).join('');
+  return `
+    <article class="car-card" data-car-id="${car.id}" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="car-media">
+        <span class="car-badge">${car.badge}</span>
+        <span class="car-photos-badge">${ICON_CAMERA} ${car.images.length}</span>
+        <img src="${car.images[0]}" alt="${car.badge} ${car.title}" loading="lazy">
+      </div>
+      <div class="car-body">
+        <h3 class="car-title">${car.title}</h3>
+        <div class="price-block">
+          <span class="price-label">A partir de</span>
+          <span class="car-price">${car.price}</span>
+        </div>
+        <div class="car-meta">${metaHtml}</div>
+        <p class="car-desc">${car.desc}</p>
+        <button type="button" class="btn btn-outline btn-block car-info-btn">Ver informações</button>
+      </div>
+    </article>
+  `;
+}
+
+function mountCarGrid(containerId, carsSubset) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = carsSubset.map(renderCarCard).join('');
+
+  el.addEventListener('click', (e) => {
+    const card = e.target.closest('.car-card');
+    if (!card) return;
+    openCarModal(Number(card.dataset.carId));
+  });
+
+  el.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.car-card');
+    if (!card) return;
+    e.preventDefault();
+    openCarModal(Number(card.dataset.carId));
+  });
+}
+
+// ============ MODAL DE DETALHES + SLIDESHOW ============
+let modalImages = [];
+let modalSlideIndex = 0;
+let modalSlideTimer = null;
+let modalLastFocusedEl = null;
+let currentModalCarId = null;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function renderModalSlides() {
+  const track = document.getElementById('modalSlides');
+  if (!track) return;
+
+  const slidesHtml = modalImages
+    .map((src, i) => `<img class="modal-slide${i === 0 ? ' active' : ''}" src="${src}" alt="">`)
+    .join('');
+
+  const dotsHtml = modalImages.length > 1
+    ? `<div class="modal-dots">${modalImages.map((_, i) => `<button type="button" class="modal-dot${i === 0 ? ' active' : ''}" data-slide="${i}" aria-label="Foto ${i + 1}"></button>`).join('')}</div>`
+    : '';
+
+  const arrowsHtml = modalImages.length > 1
+    ? `<button type="button" class="modal-arrow modal-arrow-prev" id="modalPrev" aria-label="Foto anterior">${ICON_CHEVRON_LEFT}</button>
+       <button type="button" class="modal-arrow modal-arrow-next" id="modalNext" aria-label="Próxima foto">${ICON_CHEVRON_RIGHT}</button>`
+    : '';
+
+  track.innerHTML = slidesHtml + arrowsHtml + dotsHtml;
+
+  const prevBtn = document.getElementById('modalPrev');
+  const nextBtn = document.getElementById('modalNext');
+  if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(modalSlideIndex - 1, true));
+  if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(modalSlideIndex + 1, true));
+
+  track.querySelectorAll('.modal-dot').forEach((dot) => {
+    dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide), true));
+  });
+}
+
+function goToSlide(index, manual) {
+  if (!modalImages.length) return;
+  modalSlideIndex = (index + modalImages.length) % modalImages.length;
+
+  const track = document.getElementById('modalSlides');
+  if (!track) return;
+  track.querySelectorAll('.modal-slide').forEach((img, i) => img.classList.toggle('active', i === modalSlideIndex));
+  track.querySelectorAll('.modal-dot').forEach((dot, i) => dot.classList.toggle('active', i === modalSlideIndex));
+
+  if (manual) restartAutoplay();
+}
+
+function startAutoplay() {
+  stopAutoplay();
+  if (prefersReducedMotion || modalImages.length <= 1) return;
+  modalSlideTimer = setInterval(() => goToSlide(modalSlideIndex + 1, false), 3200);
+}
+function stopAutoplay() {
+  if (modalSlideTimer) clearInterval(modalSlideTimer);
+  modalSlideTimer = null;
+}
+function restartAutoplay() { startAutoplay(); }
+
+function openCarModal(id) {
+  const car = CARS[id];
+  if (!car) return;
+
+  const carModal = document.getElementById('carModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalBadge = document.getElementById('modalBadge');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalMeta = document.getElementById('modalMeta');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalWhatsBtn = document.getElementById('modalWhatsBtn');
+  if (!carModal) return;
+
+  currentModalCarId = car.id;
+  modalLastFocusedEl = document.activeElement;
+
+  modalImages = car.images;
+  modalSlideIndex = 0;
+  renderModalSlides();
+  startAutoplay();
+
+  if (modalBadge) modalBadge.textContent = car.badge;
+  if (modalTitle) modalTitle.textContent = car.title;
+  if (modalPrice) modalPrice.textContent = car.price;
+  if (modalDesc) modalDesc.textContent = car.desc;
+  if (modalWhatsBtn) modalWhatsBtn.href = car.wa;
+
+  if (modalMeta) {
+    modalMeta.innerHTML = '';
+    car.meta.forEach((item) => {
+      const span = document.createElement('span');
+      span.textContent = item;
+      modalMeta.appendChild(span);
+    });
+  }
+
+  carModal.classList.add('open');
+  carModal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  if (modalClose) modalClose.focus();
+}
+
+function closeCarModal() {
+  const carModal = document.getElementById('carModal');
+  if (!carModal) return;
+  stopAutoplay();
+  carModal.classList.remove('open');
+  carModal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+  if (modalLastFocusedEl) modalLastFocusedEl.focus();
+}
+
+(function initModal() {
+  const carModal = document.getElementById('carModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalOfferBtn = document.getElementById('modalOfferBtn');
+  if (!carModal) return;
+
+  if (modalClose) modalClose.addEventListener('click', closeCarModal);
+
+  if (modalOfferBtn) {
+    modalOfferBtn.addEventListener('click', () => {
+      stopAutoplay();
+      carModal.classList.remove('open');
+      carModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      openOfertaView(currentModalCarId);
+    });
+  }
+
+  carModal.addEventListener('click', (e) => {
+    if (e.target === carModal) closeCarModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && carModal.classList.contains('open')) closeCarModal();
+  });
+})();
+
+// ============ FORMULÁRIO DE CADASTRO (NEWSLETTER) ============
+(function initNewsletterForm() {
+  const form = document.getElementById('newsletterForm');
+  const success = document.getElementById('formSuccess');
+  if (!form || !success) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    success.classList.add('show');
+    form.reset();
+  });
+})();
+
+// ============ PÁGINA DE OFERTA ============
+const ofertaCarroSelect = document.getElementById('ofertaCarroSelect');
+
+function renderOfertaSummary(id) {
+  const car = CARS[id] || CARS[0];
+  document.getElementById('ofertaCarImg').src = car.images[0];
+  document.getElementById('ofertaCarImg').alt = car.badge + ' ' + car.title;
+  document.getElementById('ofertaCarBadge').textContent = car.badge;
+  document.getElementById('ofertaCarTitle').textContent = car.title;
+  document.getElementById('ofertaCarPrice').textContent = car.price;
+  document.getElementById('ofertaCarDesc').textContent = car.desc;
+  const metaEl = document.getElementById('ofertaCarMeta');
+  metaEl.innerHTML = '';
+  car.meta.forEach((item) => {
+    const span = document.createElement('span');
+    span.textContent = item;
+    metaEl.appendChild(span);
+  });
+}
+
+function openOfertaView(carId) {
+  const validId = CARS[carId] ? carId : 0;
+  if (ofertaCarroSelect) ofertaCarroSelect.value = String(validId);
+  renderOfertaSummary(validId);
+  showView('oferta');
+}
+
+if (ofertaCarroSelect) {
+  ofertaCarroSelect.innerHTML = CARS.map((c) => `<option value="${c.id}">${c.badge} — ${c.title}</option>`).join('');
+  ofertaCarroSelect.addEventListener('change', () => renderOfertaSummary(Number(ofertaCarroSelect.value)));
+  renderOfertaSummary(0);
+}
+
+function buildOfertaMessage() {
+  const car = CARS[Number(ofertaCarroSelect.value)] || CARS[0];
+  const nome = document.getElementById('ofertaNome').value.trim();
+  const telefone = document.getElementById('ofertaTelefone').value.trim();
+  const email = document.getElementById('ofertaEmail').value.trim();
+  const mensagem = document.getElementById('ofertaMensagem').value.trim();
+
+  if (!nome || (!telefone && !email)) return null;
+
+  const linhas = [
+    `Nome: ${nome}`,
+    `Telefone: ${telefone || '—'}`,
+    `E-mail: ${email || '—'}`,
+    `Carro: ${car.badge} ${car.title}`,
+    `Valor anunciado: ${car.price}`,
+    `Oferta / mensagem: ${mensagem || '—'}`
+  ];
+  return { car, texto: linhas.join('\n') };
+}
+
+(function initOfertaButtons() {
+  const errorBox = document.getElementById('ofertaError');
+  const btnGmail = document.getElementById('btnEnviarGmail');
+  const btnWhats = document.getElementById('btnEnviarWhats');
+
+  function showError() { if (errorBox) errorBox.classList.add('show'); }
+  function hideError() { if (errorBox) errorBox.classList.remove('show'); }
+
+  if (btnGmail) {
+    btnGmail.addEventListener('click', () => {
+      const dados = buildOfertaMessage();
+      if (!dados) { showError(); return; }
+      hideError();
+      const assunto = encodeURIComponent(`Proposta de oferta — ${dados.car.badge} ${dados.car.title}`);
+      const corpo = encodeURIComponent(dados.texto);
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=contato@rosaveiculos.com.br&su=${assunto}&body=${corpo}`;
+      window.open(url, '_blank');
+    });
+  }
+
+  if (btnWhats) {
+    btnWhats.addEventListener('click', () => {
+      const dados = buildOfertaMessage();
+      if (!dados) { showError(); return; }
+      hideError();
+      const texto = encodeURIComponent(dados.texto);
+      const url = `https://wa.me/5519989372469?text=${texto}`;
+      window.open(url, '_blank');
+    });
+  }
+})();
+
+// ============ MONTAGEM INICIAL DOS GRIDS DE CARROS ============
+mountCarGrid('estoqueDestaques', CARS.slice(0, 3));
+mountCarGrid('estoqueCompleto', CARS);
+</script>
+
+</body>
+</html>
